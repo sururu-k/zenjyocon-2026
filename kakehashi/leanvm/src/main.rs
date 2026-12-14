@@ -3,7 +3,7 @@
 //! 葉は kakehashi と同じ（節ごとの SHA-256 の葉ハッシュ）。その上に、leanVM が得意な Keccak で木を組む
 //! （内部ノード = keccak256::hash_pair(左, 右)、葉の数は 2 の冪まで 0 で埋める）。
 //! leanVM の中では、hint で受け取った葉と兄弟と向きから root を計算し、公開入力の root と一致させる。
-//! 外に出るのは Keccak 木の root だけ。どの葉か、どの道筋かは hint（秘密）で、証明に出ない。
+//! 公開入力は Keccak 木の root だけ。ただし leanVM はゼロ知識ではなく、証明のバイト列からどの葉かが特定できる（README 参照）。
 //!
 //!   kakehashi-leanvm <sections.json> <節の ID>
 use std::time::Instant;
