@@ -465,6 +465,21 @@ section.chapter .bignum{position:absolute;right:150px;bottom:330px;font-family:"
 <p class="sub">「確かめる」から「どこまで確かめたか」へ。<br>機械が閉じた所と、人間が引き受ける所を分けて見せる</p>
 <p class="author">発表: <b>村上 大岳</b></p><p class="bigmark">ZK</p>
 </section>
+<section id="god" style="background:#FFFFFF">
+<p class="eyebrow">神のプロトコル</p>
+<h2>信頼できる第三者 T がいれば、話は簡単</h2>
+<p class="lead">資料もログも判断も全部 T に見せて、T が「ちゃんと読んだ」と言えば信じる。いまの監査は、ほぼこの形。</p>
+<div class="ttflow hookflow">
+<div class="pp"><p>資料の発行元<span>添付文書</span></p><p>AI・人の作業<span>参照ログ・判断</span></p><p>病院<span>ポリシー</span></p></div>
+<p class="ar2">→</p>
+<div class="tbox"><small>第三者 T</small><b>全部を見て<br>確かめる</b></div>
+<p class="ar2">→</p>
+<div class="obox"><small>OUTPUT</small><b>「読んでいた」</b><span>だから信じてよい</span></div>
+</div>
+<div class="risks"><span class="rk">Sumi は T を数学に置き換えた。でも──</span><span class="chip2">数学も T になる</span><span class="chip2">範囲が消える</span><span class="chip2">置き換えるかは誰が決める？</span></div>
+<p class="callout"><b>問い</b>　置き換えた数学そのものを、誰が、どこまで確かめたのか？</p>
+<blockquote class="lq"><p>信頼できる第三者を、数学で信頼できるプロトコルに置き換える。（要約）</p><cite>Nick Szabo "The God Protocols"（1997）。Advanced Cryptography Program Week 6 の冒頭で紹介（Merkle Japan × 東京大学ブロックチェーンイノベーション寄付講座）</cite></blockquote>
+</section>
 <section id="thought" style="background:#FFFFFF">
 <p class="eyebrow">思想</p>
 <h2>なぜ、確かめるのか？</h2>
@@ -495,7 +510,7 @@ const stage=document.getElementById('stage');
 const S=[...stage.querySelectorAll(':scope>section')];
 S.forEach((sec,j)=>{ const f=document.createElement('div'); f.className='zfoot'; f.innerHTML='<span>全国情報教育コンテスト ・ SWITCHA-KAKEHASHI</span><i></i><b>'+String(j+1).padStart(2,'0')+'</b>'; sec.appendChild(f); });
 
-const N=["SWITCHA-Kakehashi です。愛知県大会で発表した Sumi の続きです。Sumi では、中身を見せずに確かめられることを示しました。今回は、その確かめる道具を、誰がどこまで確かめたのかを扱います。", "この作品の土台にある考え方です。一行でいうと、誰が言うかより、何が確かめられたか。肩書や「安全です」という札は、中身を見ないための近道で、盲信すると本質を見失います。ただ、権威を全部捨てるのではありません。確かめられる根拠のある権威を残し、信頼と検証を行き来できるようにしたい。そして、信頼の置き場所を切り替えるかどうかは、人間が議論して決めます。機械と AI は支援です。最後に、この問いは自分の道具にも向けます。Lean で証明した、ゼロ知識証明で確かめた、というのも、新しいラベルになりえます。実際に、何を・何が・なぜ保証しているかを詰めていったら、何も分からなくなりました。証明が保証するのは、選んだモデルの中だけだったからです。だからこの作品は、確かめた境界を、そのまま見せます。"];
+const N=["SWITCHA-Kakehashi です。愛知県大会で発表した Sumi の続きです。Sumi では、中身を見せずに確かめられることを示しました。今回は、その確かめる道具を、誰がどこまで確かめたのかを扱います。", "Sumi の発表でも、ACP の Week 6 でも、出発点は同じでした。Nick Szabo の「神のプロトコル」です。信頼できる第三者 T がいれば、話は簡単です。全部を T に見せて、T が「ちゃんと読んだ」と言えば信じる。でも T には全部が集まります。Sumi では、この T を、中身を見せずに確かめる数学に置き換えました。今回の問いはその先です。置き換えた数学そのものも、新しい T になりえます。何を、どこまで確かめたのか。置き換えるかどうかを、誰が決めるのか。", "この作品の土台にある考え方です。一行でいうと、誰が言うかより、何が確かめられたか。肩書や「安全です」という札は、中身を見ないための近道で、盲信すると本質を見失います。ただ、権威を全部捨てるのではありません。確かめられる根拠のある権威を残し、信頼と検証を行き来できるようにしたい。そして、信頼の置き場所を切り替えるかどうかは、人間が議論して決めます。機械と AI は支援です。最後に、この問いは自分の道具にも向けます。Lean で証明した、ゼロ知識証明で確かめた、というのも、新しいラベルになりえます。実際に、何を・何が・なぜ保証しているかを詰めていったら、何も分からなくなりました。証明が保証するのは、選んだモデルの中だけだったからです。だからこの作品は、確かめた境界を、そのまま見せます。"];
 let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
 let ch=null; try{ch=new BroadcastChannel('sumi-slides');}catch(e){}
 function send(m){ if(ch) ch.postMessage(m); try{localStorage.setItem('sumi-slides',JSON.stringify({...m,t:Date.now()}));}catch(e){} }
