@@ -1,0 +1,40 @@
+{
+  "entries": [
+    {
+      "seq": 0,
+      "at": "2026-12-14",
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "kind": {
+        "type": "Policy",
+        "fingerprint": "6366493b82a9175689863e78bfdeafa8bc8d774038a5918988390fbf74c59b80",
+        "author": "架空病院 薬事委員会",
+        "reason": "処方の前に、その薬の禁忌と相互作用を必ず確認する。確認したことを、あとで第三者が資料の中身を見ずに確かめられるようにする"
+      },
+      "hash": "7a844776ee330a070d09684db38ed0c9d8b4a5269bfe6eb866c0573cd648e445"
+    },
+    {
+      "seq": 1,
+      "at": "2026-12-14",
+      "prev": "7a844776ee330a070d09684db38ed0c9d8b4a5269bfe6eb866c0573cd648e445",
+      "kind": {
+        "type": "Checker",
+        "name": "kakehashi",
+        "version": "0.1.0",
+        "known_issues": "SHA-256 と Merkle 木の自前実装。外部の監査は受けていない"
+      },
+      "hash": "909bd2e947edef238c220d0a8b1b1bf66570b68a060cd4159482d73b63525c78"
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-14",
+      "prev": "909bd2e947edef238c220d0a8b1b1bf66570b68a060cd4159482d73b63525c78",
+      "kind": {
+        "type": "Accept",
+        "premise_id": "rule-is-right",
+        "by": "架空病院 薬事委員会",
+        "basis": "委員会の議事録（架空）"
+      },
+      "hash": "b4427260c9ca0970b45156f0cc209a89947039abd67e39511e45660c55cbee85"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[package]
+name = "kakehashi-leanvm"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]
+
+[dependencies]
+kakehashi = { path = ".." }
+serde_json = "1"
+hex = "0.4"
+# leanVM（leanEthereum/leanMultisig）。2026-12-13 のコミットに固定する。
+zkdsl_compiler = { git = "https://github.com/leanEthereum/leanMultisig", rev = "ee8618e" }
+isa = { git = "https://github.com/leanEthereum/leanMultisig", rev = "ee8618e" }
+verifier = { git = "https://github.com/leanEthereum/leanMultisig", rev = "ee8618e" }
+keccak256 = { git = "https://github.com/leanEthereum/leanMultisig", rev = "ee8618e" }
+fiat_shamir_prover = { git = "https://github.com/leanEthereum/leanMultisig", rev = "ee8618e" }
+lean_vm_core = { package = "stable_lean_vm_core", git = "https://github.com/leanEthereum/leanMultisig", rev = "ee8618e" }
+primitives = { package = "stable_primitives", git = "https://github.com/leanEthereum/leanMultisig", rev = "ee8618e" }
+
+[profile.release]
+opt-level = 3

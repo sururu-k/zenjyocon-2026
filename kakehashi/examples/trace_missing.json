@@ -1,0 +1,35 @@
+{
+  "events": [
+    {
+      "kind": "Reference",
+      "section_id": "kiri/contraindications",
+      "text": "架空薬キリの禁忌：妊娠している人には用いない",
+      "proof": {
+        "index": 3,
+        "path": [
+          {
+            "sibling": "4f336719865c4f74ebb29a9e3173d1371796f26b44d16700c8baac30e8d0f2f8",
+            "sibling_is_left": true
+          },
+          {
+            "sibling": "7acefa7b3be929db8c742430bc537c3aa302dbcc5d15feb5fbcb1822219d891f",
+            "sibling_is_left": true
+          },
+          {
+            "sibling": "fe2b51312affc6a3eda0f038c5b7b6606ec20ab511f6ee34f8c979b25d35a135",
+            "sibling_is_left": false
+          },
+          {
+            "sibling": "e755f1a10187d14063570e2b0771ba78cb775adb8a7b2840497927f651303f7f",
+            "sibling_is_left": false
+          }
+        ]
+      },
+      "root": "027c5810cd88be15835509239dd04a671d7384006df1c5cd7e413f44167ab72d"
+    },
+    {
+      "kind": "Decision",
+      "subject": "prescribe:kiri"
+    }
+  ]
+}

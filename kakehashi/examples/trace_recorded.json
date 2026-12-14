@@ -1,0 +1,62 @@
+{
+  "events": [
+    {
+      "kind": "Reference",
+      "section_id": "sora/contraindications",
+      "text": "架空薬ソラの禁忌：この成分に過敏症の既往がある人には用いない",
+      "proof": {
+        "index": 6,
+        "path": [
+          {
+            "sibling": "126fac89033318bf2a464df8f300741ddbca880186e3be12b0f94fda37aaf880",
+            "sibling_is_left": false
+          },
+          {
+            "sibling": "ecc6e8a49e0b508eb9da8918add5e2578e70257df06c8af475b4f25ca34ad365",
+            "sibling_is_left": true
+          },
+          {
+            "sibling": "a97d9ce6ab893137f9ca67319d590e5a8eab9d899a8ee128b4d2fb986aeed3e9",
+            "sibling_is_left": true
+          },
+          {
+            "sibling": "e755f1a10187d14063570e2b0771ba78cb775adb8a7b2840497927f651303f7f",
+            "sibling_is_left": false
+          }
+        ]
+      },
+      "root": "027c5810cd88be15835509239dd04a671d7384006df1c5cd7e413f44167ab72d"
+    },
+    {
+      "kind": "Reference",
+      "section_id": "sora/interactions",
+      "text": "架空薬ソラの相互作用：他の薬との相互作用は報告されていない",
+      "proof": {
+        "index": 7,
+        "path": [
+          {
+            "sibling": "ad39306ed2ff70afa667bd8c41c09f05006f27b22eccf40e08caa81117c61a49",
+            "sibling_is_left": true
+          },
+          {
+            "sibling": "ecc6e8a49e0b508eb9da8918add5e2578e70257df06c8af475b4f25ca34ad365",
+            "sibling_is_left": true
+          },
+          {
+            "sibling": "a97d9ce6ab893137f9ca67319d590e5a8eab9d899a8ee128b4d2fb986aeed3e9",
+            "sibling_is_left": true
+          },
+          {
+            "sibling": "e755f1a10187d14063570e2b0771ba78cb775adb8a7b2840497927f651303f7f",
+            "sibling_is_left": false
+          }
+        ]
+      },
+      "root": "027c5810cd88be15835509239dd04a671d7384006df1c5cd7e413f44167ab72d"
+    },
+    {
+      "kind": "Decision",
+      "subject": "prescribe:sora"
+    }
+  ]
+}

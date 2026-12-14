@@ -1,0 +1,38 @@
+[
+  {
+    "id": "aoba/contraindications",
+    "text": "架空薬アオバの禁忌：腎機能が高度に低下している人には用いない"
+  },
+  {
+    "id": "aoba/interactions",
+    "text": "架空薬アオバの相互作用：架空薬キリとの併用で血圧が下がりすぎることがある"
+  },
+  {
+    "id": "aoba/dosage",
+    "text": "架空薬アオバの用法：1 日 1 回"
+  },
+  {
+    "id": "kiri/contraindications",
+    "text": "架空薬キリの禁忌：妊娠している人には用いない"
+  },
+  {
+    "id": "kiri/interactions",
+    "text": "架空薬キリの相互作用：架空薬アオバとの併用で血圧が下がりすぎることがある"
+  },
+  {
+    "id": "kiri/dosage",
+    "text": "架空薬キリの用法：1 日 1 回"
+  },
+  {
+    "id": "sora/contraindications",
+    "text": "架空薬ソラの禁忌：この成分に過敏症の既往がある人には用いない"
+  },
+  {
+    "id": "sora/interactions",
+    "text": "架空薬ソラの相互作用：他の薬との相互作用は報告されていない"
+  },
+  {
+    "id": "sora/dosage",
+    "text": "架空薬ソラの用法：1 日 1 回"
+  }
+]

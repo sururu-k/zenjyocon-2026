@@ -1,0 +1,12 @@
+{
+  "author": "別の委員会",
+  "reason": "処方の前に、その薬の禁忌と相互作用を必ず確認する。確認したことを、あとで第三者が資料の中身を見ずに確かめられるようにする",
+  "rules": [
+    {
+      "subject_prefix": "prescribe:",
+      "required": [
+        "{arg}/contraindications"
+      ]
+    }
+  ]
+}

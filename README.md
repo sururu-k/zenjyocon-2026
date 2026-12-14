@@ -1,0 +1,13 @@
+# 全国情報教育コンテスト 2026：SWITCHA-Kakehashi
+
+愛知県大会で発表した Sumi（見せずに、確かめる。） の続き。外に出す成果物だけを置くリポジトリ。
+
+- **スライド**：<https://sururu-k.github.io/zenjyocon-2026/>（`index.html`。→／スペースで次へ）。PowerPoint 版は `slides/SWITCHA-Kakehashi_成果物.pptx`
+- **思想**：[思想.md](思想.md)。誰が言うかより、何が確かめられたか
+- **コード**：[kakehashi/](kakehashi/)。判断の前に、求められた資料を見たかを、中身を見せずに確かめる検証器（Rust）。Lean の仕様、zkVM、Groth16（Ethereum の検証コントラクト）、leanVM の試作つき
+
+## 確かめたこと・確かめていないこと
+
+- Rust の単体テスト 24 件と仕様との突き合わせ、Lean 4.36.0 の検査、zkVM・Groth16・leanVM の証明の生成と検証は、手元で動かした。結果は各ディレクトリの README にある。
+- 外部の監査は受けていない。Groth16 のセットアップは 1 人分でデモ用。leanVM のゼロ知識性は確認していない。
+- 薬・資料・病院・ログはすべて架空。実在の個人情報は扱っていない。
