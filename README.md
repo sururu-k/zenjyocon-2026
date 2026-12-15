@@ -4,6 +4,7 @@
 
 - **スライド**：<https://sururu-k.github.io/zenjyocon-2026/>（`index.html`。→／スペースで次へ）。PowerPoint 版は `slides/SWITCHA-Kakehashi_成果物.pptx`
 - **思想**：[思想.md](思想.md)。誰が言うかより、何が確かめられたか
+- **思想のスライド「分からなくなったことを、証明する」**：<https://sururu-k.github.io/zenjyocon-2026/shisou/>（Slidev、20 枚）。形式化への批判を受け止め、三値（満たす・未参照・棄権）で答える。PDF・PPTX（各ページを画像で）は `slides/`。原稿とスライドの型は [shisou-src/](shisou-src/)
 - **コード**：[kakehashi/](kakehashi/)。判断の前に、求められた資料を見たかを、中身を見せずに確かめる検証器（Rust）。Lean の仕様、zkVM、Groth16（Ethereum の検証コントラクト）、leanVM の試作つき
 
 ## 確かめたこと・確かめていないこと

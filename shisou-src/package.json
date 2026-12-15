@@ -1,0 +1,26 @@
+{
+  "name": "murakami-slides",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "slidev slides.md",
+    "build": "slidev build slides.md --base ${BASE:-/} --out dist",
+    "pdf": "slidev export slides.md --output exports/slides.pdf",
+    "png": "slidev export slides.md --format png --output exports/png",
+    "pptx": "slidev export slides.md --format pptx --output exports/slides.pptx",
+    "export": "npm run pdf && npm run png && npm run pptx"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@slidev/cli": "^53.3.1",
+    "@slidev/theme-default": "^0.25.0"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.66.0"
+  },
+  "private": true
+}
