@@ -1,7 +1,7 @@
 # snark/：節の所属を Groth16 で示し、Ethereum 上で確かめる
 
 kakehashi の小さく固定した主張の一つ「この節は、公開された表に含まれる」を、**どの節かを明かさずに** Groth16 で示す。
-回路は circom で書き、Ethereum の検証コントラクト（Solidity）も書き出す。ACP Week 6 スライド14の「Solidity verifier templates（Groth16 / PLONK / STARK）」の道。
+回路は circom で書き、Ethereum の検証コントラクト（Solidity）も書き出す。snarkjs が書き出す Groth16 の検証コントラクトを使う（Groth 2016）。
 
 ## しくみ
 

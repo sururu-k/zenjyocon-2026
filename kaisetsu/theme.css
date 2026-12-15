@@ -1,0 +1,7 @@
+/* 本家の ippon-slides で作り直すときの見た目（白地・紺・青緑）。
+   npx ippon-slides build slide.md --html --css theme.css */
+:root {
+  --slide-accent: #0f8a86;
+  --slide-accent-2: #0b6f6b;
+  --slide-display-font: 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+}

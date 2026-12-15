@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kakehashi デモ：判断の前に、本物の版を読んだか</title>
+<style>
+:root{--ink:#0b1f3a;--ac:#0f8a86;--ok:#cdebd8;--mi:#fad2cd;--ab:#ffe3a6}
+*{box-sizing:border-box}body{margin:0;font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color:#334155;background:#fff}
+main{max-width:1180px;margin:0 auto;padding:28px 24px}h1{font-size:28px;color:var(--ink);margin:0 0 6px}p{line-height:1.7;margin:6px 0}
+.grid{display:grid;grid-template-columns:400px 1fr;gap:28px;margin-top:16px}
+.panel{background:#f1f5f8;border-radius:16px;padding:18px 20px}
+label{display:block;margin:10px 0;font-size:17px}select{font-size:17px;padding:4px 8px}
+h2{font-size:19px;color:var(--ink);margin:0 0 8px}
+#verdict{font-size:46px;font-weight:800;border-radius:18px;padding:18px 26px;margin-bottom:14px;transition:background .4s, transform .4s}
+#verdict.ok{background:var(--ok)}#verdict.mi{background:var(--mi)}#verdict.ab{background:var(--ab)}
+#verdict small{display:block;font-size:18px;font-weight:500;color:#334155;margin-top:6px}
+.log{font-family:Menlo,monospace;font-size:13.5px;line-height:1.6;background:#0f1d2b;color:#e6eef5;border-radius:12px;padding:14px 16px;white-space:pre-wrap;word-break:break-all;max-height:360px;overflow:auto}
+.log .bad{color:#ff9b8f}.log .good{color:#8fe3b0}.log .dim{color:#8aa0b4}
+.prem{font-size:15px}.prem li{margin:3px 0}
+.small{font-size:14px;color:#64748b}
+@media (min-width:1500px) and (min-height:700px){html{zoom:1.38}}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>判断の前に、本物の版を読んだか</h1>
+<p class="small">Kakehashi の検証器の規則を、ブラウザの JavaScript で書き直した簡易版。Merkle 木の作り方（葉に 0x00、内部に 0x01、ID の長さを前に付ける）は Rust 版と同じで、ブラウザで計算した root は公開 root と一致する。薬も資料も架空。</p>
+<div class="grid"><div class="panel">
+<h2>状況を変える</h2>
+<label>処方する薬　<select id="drug"><option value="aoba">アオバ</option><option value="kiri">キリ</option><option value="sora">ソラ</option></select></label>
+<label><input type="checkbox" id="rc" checked> 禁忌の節を読んだ</label>
+<label><input type="checkbox" id="ri" checked> 相互作用の節を読んだ</label>
+<label>読んだ時期　<select id="whenSel"><option value="before">処方の前</option><option value="after">処方のあと</option></select></label>
+<label><input type="checkbox" id="forge"> 禁忌の本文を書き換えてから読む</label>
+<label><input type="checkbox" id="stale"> 古い版（2026-11 版）の表を読む</label>
+<p class="small">ポリシー（作者：架空病院 薬事委員会）：「prescribe:薬」の前に「薬/contraindications」と「薬/interactions」を読む。</p>
+</div><div>
+<div id="verdict">…</div>
+<h2>検証器がしたこと</h2><div class="log" id="log"></div>
+<h2 style="margin-top:14px">この判定が頼る前提</h2><ul class="prem" id="prem"></ul>
+</div></div></main>
+<script>
+const SECTIONS=[{"id": "aoba/contraindications", "text": "架空薬アオバの禁忌：腎機能が高度に低下している人には用いない"}, {"id": "aoba/interactions", "text": "架空薬アオバの相互作用：架空薬キリとの併用で血圧が下がりすぎることがある"}, {"id": "aoba/dosage", "text": "架空薬アオバの用法：1 日 1 回"}, {"id": "kiri/contraindications", "text": "架空薬キリの禁忌：妊娠している人には用いない"}, {"id": "kiri/interactions", "text": "架空薬キリの相互作用：架空薬アオバとの併用で血圧が下がりすぎることがある"}, {"id": "kiri/dosage", "text": "架空薬キリの用法：1 日 1 回"}, {"id": "sora/contraindications", "text": "架空薬ソラの禁忌：この成分に過敏症の既往がある人には用いない"}, {"id": "sora/interactions", "text": "架空薬ソラの相互作用：他の薬との相互作用は報告されていない"}, {"id": "sora/dosage", "text": "架空薬ソラの用法：1 日 1 回"}];
+const PUBLISHED_ROOT="027c5810cd88be15835509239dd04a671d7384006df1c5cd7e413f44167ab72d";
+const enc=new TextEncoder();
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function sha(parts){let n=parts.reduce((a,p)=>a+p.length,0),u=new Uint8Array(n),o=0;for(const p of parts){u.set(p,o);o+=p.length}return new Uint8Array(await crypto.subtle.digest('SHA-256',u))}
+function be64(n){const b=new Uint8Array(8);new DataView(b.buffer).setBigUint64(0,BigInt(n));return b}
+async function leaf(id,text){const i=enc.encode(id);return sha([Uint8Array.of(0),be64(i.length),i,enc.encode(text)])}
+const node=(l,r)=>sha([Uint8Array.of(1),l,r]);
+async function tree(secs){let lv=[await Promise.all(secs.map(s=>leaf(s.id,s.text)))];while(lv.at(-1).length>1){const c=lv.at(-1),n=[];for(let k=0;k<c.length;k+=2)n.push(k+1<c.length?await node(c[k],c[k+1]):c[k]);lv.push(n)}return lv}
+function proof(lv,idx){const path=[];let i=idx;for(let d=0;d<lv.length-1;d++){const c=lv[d],s=i^1;if(s<c.length)path.push({sib:c[s],left:s<i});i>>=1}return path}
+async function verify(root,id,text,path){let h=await leaf(id,text);for(const st of path)h=st.left?await node(st.sib,h):await node(h,st.sib);return hex(h)===root}
+const OLD=SECTIONS.map(s=>s.id.endsWith('/dosage')?{...s,text:s.text.replace('1 日 1 回','1 日 2 回')}:s);
+let pubTree,oldTree;
+const P={hash:'SHA-256 は衝突を見つけられない',table:'発行元の表の中身が正しい',log:'ログが実際の処理と一致していて、抜けがない',checker:'検査器（このページの JavaScript）の実装が正しい'};
+async function run(){
+ const $=id=>document.getElementById(id),drug=$("drug"),rc=$("rc"),ri=$("ri"),when=$("whenSel"),forge=$("forge"),stale=$("stale"),verdict=$("verdict");
+ if(!pubTree){pubTree=await tree(SECTIONS);oldTree=await tree(OLD)}
+ const d=drug.value,req=[d+'/contraindications',d+'/interactions'],read=[];
+ if(rc.checked)read.push(req[0]);if(ri.checked)read.push(req[1]);
+ const lv=stale.checked?oldTree:pubTree,secs=stale.checked?OLD:SECTIONS,rootUsed=hex(lv.at(-1)[0]);
+ const out=[];out.push('<span class="dim">ブラウザで計算した root：'+hex(pubTree.at(-1)[0]).slice(0,16)+'…  公開 root：'+PUBLISHED_ROOT.slice(0,16)+'…  '+(hex(pubTree.at(-1)[0])===PUBLISHED_ROOT?'一致':'不一致')+'</span>');
+ const ev=[];for(const id of read){const idx=secs.findIndex(s=>s.id===id);let text=secs[idx].text;if(forge.checked&&id.endsWith('/contraindications'))text=text.replace('用いない','用いてよい');ev.push({id,text,path:proof(lv,idx),root:rootUsed})}
+ const log=when.value==='before'?[...ev.map(e=>({ref:e})),{decide:'prescribe:'+d}]:[{decide:'prescribe:'+d},...ev.map(e=>({ref:e}))];
+ out.push('<span class="dim">ログ：</span>'+log.map(x=>x.ref?'参照 '+x.ref.id:'判断 '+x.decide).join(' → '));
+ let bad=null;const pre=[];
+ for(const x of log){if(x.decide)break;const e=x.ref;
+  if(e.root!==PUBLISHED_ROOT){out.push('<span class="bad">✗ '+e.id+'：ログの root が公開 root と違う（古い版）</span>');bad=bad||'stale';continue}
+  const ok=await verify(PUBLISHED_ROOT,e.id,e.text,e.path);
+  out.push(ok?'<span class="good">✓ '+e.id+'：所属の証明が公開 root まで通った（'+e.path.length+' 段）</span>':'<span class="bad">✗ '+e.id+'：所属の証明が通らない（本文が公開版と違う）</span>');
+  if(ok)pre.push(e.id);else bad=bad||'forged'}
+ let v,cls,why,prem;
+ if(bad){v='棄権';cls='ab';why=bad==='stale'?'古い版の表を見た。違反とも適合とも言わず、人に返す。':'本文が公開版と一致しない。機械は決めない。';prem=[P.checker]}
+ else{const miss=req.filter(r=>!pre.includes(r));
+  if(miss.length===0){v='満たす';cls='ok';why='求められた節をすべて、処方の前に、本物の版で読んだ。';prem=[P.hash,P.table,P.log,P.checker]}
+  else{v='未参照';cls='mi';why='処方の前のログに、'+miss.join('、')+' がない。';prem=[P.log,P.checker]}}
+ verdict.className=cls;verdict.innerHTML=v+'<small>'+why+'</small>';verdict.animate([{transform:'scale(.96)',opacity:.4},{transform:'scale(1)',opacity:1}],{duration:350,easing:'ease-out'});
+ document.getElementById('log').innerHTML=out.join('\n');
+ document.getElementById('prem').innerHTML=prem.map(p=>'<li>'+p+'</li>').join('')+'<li class="small">どの判定にも入らない：規則そのものが正しいこと、読んだ内容を判断に正しく使ったこと</li>';
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('change',run));run();
+</script></body></html>

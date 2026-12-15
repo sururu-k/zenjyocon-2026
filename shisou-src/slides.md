@@ -26,13 +26,13 @@ class: cover
 
 ---
 
-<p class="eyebrow">出発点 ・ Week 6 の冒頭から</p>
+<p class="eyebrow">出発点 ・ Szabo「The God Protocols」（1997）</p>
 
 # 信頼できる第三者を、数学で置き換えられるか？
 
-<img src="/w6-god-protocol.png" class="quote-img" alt="左：全員が信頼する第三者に秘密を預ける図。右：暗号のプロトコルで、互いに信頼できる仮想の計算機を作る図" />
+<img src="/szabo-god-protocols.png" class="quote-img" alt="左：全員が信頼する第三者に秘密を預ける図。右：暗号のプロトコルで、互いに信頼できる仮想の計算機を作る図" />
 
-<p class="caption">引用：Advanced Cryptography Program 2026 Week 6 スライド 4（Merkle Japan × 東京大学ブロックチェーンイノベーション寄付講座）。<br>同スライドの出典表記：Nick Szabo "The God Protocols" 1997 ／ figures via gubsheep "Programmable Cryptography (Part 1)" 0xPARC 2024</p>
+<p class="caption">図：Nick Szabo "The God Protocols"（1997）の二つのモデル。<br>gubsheep "Programmable Cryptography (Part 1)"（0xPARC、2024）に掲載された図を並べた</p>
 
 <p class="takeaway">左：全員が第三者に秘密を預ける。右：第三者を数学の仮想の計算機に置き換える。</p>
 
@@ -116,16 +116,16 @@ Szabo は 3 つの限界を書いている。
 
 数学の対象ではないと言われても、Programmable Cryptography の「神様」と同じで、上の層へ逃げても**きりがない**。ゲーデル的に、どの層にも、その層の中では確かめられないものが残る。実際、Lean のカーネルにも zkVM にも、健全性の欠陥が見つかってきた。
 
-Week 3 の zkSNARK でも同じ。証明するのは「検査 R を満たす秘密を知っている」ことだけで、**R が正しい検査かどうかは証明しない**（b(b − 1) = 0 を書き忘れた回路は、証明が通るのに何も保証しない）。
+zkSNARK（Groth 2016 など）でも同じ。証明するのは「検査 R を満たす秘密を知っている」ことだけで、**R が正しい検査かどうかは証明しない**（b(b − 1) = 0 を書き忘れた回路は、証明が通るのに何も保証しない）。
 
 それでも、相手に計算させるのなら、**検証つき FHE で、お互いに相手を信じきらずに、得たいものを得られるのではないか**。
 
 <p class="takeaway">きりがないことを認めたうえで、どの層で止めたかを見せる。</p>
-<p class="source">村上の考え（ゲーデルはたとえ）。zkSNARK は ACP 2026 Week 3 の要約。</p>
+<p class="source">村上の考え（ゲーデルはたとえ）。制約漏れの実例：Zcash Orchard（CVE-2026-54496）。</p>
 
 ---
 
-<p class="eyebrow">講義の振り返り記事から</p>
+<p class="eyebrow">Szabo が書いた限界から</p>
 
 # 暗号は、何を証明しないのか？
 
@@ -138,7 +138,7 @@ Week 3 の zkSNARK でも同じ。証明するのは「検査 R を満たす秘�
 だから実際のサービスでは、ログの発行元の署名、改ざんしにくい保存、外部の時刻、アクセスの制御まで含めて、**誰を、何を信頼するのか**を設計する必要がある。
 
 <p class="takeaway">証明が保証するのは、選んだモデルと入力の中だけ。</p>
-<p class="source">酒井啓悟「ZKP・MPC・FHEを『学ぶ』から『作る』へ」gihyo.jp、2026-10-22 の要約。https://gihyo.jp/article/2026/10/advanced-crypto-program-recap</p>
+<p class="source">Nick Szabo「The God Protocols」（1997）：仕様と入力に書かれたことしかできない、の言い換え（村上の考え）。</p>
 
 ---
 
@@ -458,6 +458,6 @@ Szabo の限界 3 と同じ。機械は、仕様に書かれたことしか確�
 
 **確かめていないこと**：法律の形式化そのもの（していない）。法律や各分野の専門家との協議。誤訳の型は自作の例で、実際の誤訳を集めたものではない。外部の監査は受けていない。
 
-**出典**：Nick Szabo "The God Protocols"（1997）／ Advanced Cryptography Program 2026 Week 6（Merkle Japan × 東京大学ブロックチェーンイノベーション寄付講座）／ 酒井啓悟、gihyo.jp（2026-10-22）／ NyxFoundation/nyxis ／ c2pa-python ／ 各 CVE
+**出典**：Nick Szabo "The God Protocols"（1997）／ gubsheep "Programmable Cryptography (Part 1)"（0xPARC、2024）／ Groth（EUROCRYPT 2016）／ CVE-2026-54496／ NyxFoundation/nyxis ／ c2pa-python ／ 各 CVE
 
 <p class="source">このスライドは Slidev で作成。PDF・PPTX（各ページを画像で）も同じ原稿から書き出している。</p>
