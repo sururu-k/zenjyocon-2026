@@ -3,6 +3,7 @@
 愛知県大会で発表した Sumi（見せずに、確かめる。） の続き。外に出す成果物だけを置くリポジトリ。
 
 - **解説（約 100 分、書類と一緒に読む用）**：<https://sururu-k.github.io/zenjyocon-2026/kaisetsu/>（`kaisetsu/`。原稿・記事・参考文献・デモ）
+- **作品説明補足資料（PDF）**：[SWITCHA-Kakehashi_作品説明補足資料.pdf](SWITCHA-Kakehashi_作品説明補足資料.pdf)（解説をスライドと読み上げメモにした版）
 - **スライド**：<https://sururu-k.github.io/zenjyocon-2026/>（`index.html`。→／スペースで次へ）。PowerPoint 版は `slides/SWITCHA-Kakehashi_成果物.pptx`
 - **思想**：[思想.md](思想.md)。誰が言うかより、何が確かめられたか
 - **思想のスライド「分からなくなったことを、証明する」**：<https://sururu-k.github.io/zenjyocon-2026/shisou/>（Slidev、22 枚）。形式化への批判を受け止め、三値（満たす・未参照・棄権）で答える。PDF・PPTX（各ページを画像で）は `slides/`。原稿とスライドの型は [shisou-src/](shisou-src/)
