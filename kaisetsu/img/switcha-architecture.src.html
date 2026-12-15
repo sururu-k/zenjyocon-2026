@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><style>
+body{margin:0;background:#fff;font-family:"Hiragino Sans","Yu Gothic",sans-serif;color:#263746}
+.w{width:1600px;height:900px;position:relative}
+.b{position:absolute;border:2.5px solid #18334c;border-radius:14px;background:#fff;padding:16px 20px;box-sizing:border-box;text-align:center}
+.b h3{margin:0 0 6px;font-size:30px;color:#18334c}
+.b p{margin:0;font-size:21px;line-height:1.45;color:#516575}
+.dark{background:#18334c;border-color:#18334c}.dark h3{color:#fff}.dark p{color:#c9d8e4}
+.pub{border-style:dashed;border-color:#006ba6}.pub h3{color:#006ba6}
+.sw{border-color:#6541a5}.sw h3{color:#6541a5}
+.tag{display:inline-block;font-size:17px;font-weight:700;color:#006ba6;border:1.5px solid #006ba6;border-radius:999px;padding:1px 12px;margin-bottom:6px}
+.t{position:absolute;font-size:20px;color:#18334c;font-weight:700}
+.hd{position:absolute;left:40px;top:24px}.hd .e{font-size:20px;color:#006ba6;font-weight:700;letter-spacing:.06em}.hd h1{margin:4px 0 0;font-size:40px;color:#18334c}
+.zone{position:absolute;border-top:3px dashed #9bacba}
+.zl{position:absolute;font-size:18px;color:#516575}
+.pill{display:inline-block;margin:6px 4px 0;padding:3px 14px;border-radius:999px;font-size:20px;font-weight:700;border:2px solid}
+</style></head><body><div class="w">
+<div class="hd"><div class="e">SWITCHA-Kakehashi ・ システム構成</div><h1>中身は手元に残し、外へ出るのは「判定」と「証明」だけ</h1></div>
+<svg width="1600" height="900" style="position:absolute;left:0;top:0">
+<defs><marker id="a" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#18334c"/></marker>
+<marker id="ab" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#006ba6"/></marker></defs>
+<line x1="330" y1="235" x2="555" y2="235" stroke="#18334c" stroke-width="3" marker-end="url(#a)"/>
+<line x1="555" y1="265" x2="330" y2="265" stroke="#18334c" stroke-width="3" marker-end="url(#a)"/>
+<line x1="1045" y1="235" x2="1270" y2="235" stroke="#18334c" stroke-width="3" marker-end="url(#a)"/>
+<line x1="1270" y1="265" x2="1045" y2="265" stroke="#18334c" stroke-width="3" marker-end="url(#a)"/>
+<line x1="800" y1="335" x2="800" y2="445" stroke="#18334c" stroke-width="3" marker-end="url(#a)"/>
+<line x1="330" y1="530" x2="555" y2="530" stroke="#006ba6" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ab)"/>
+<line x1="1045" y1="530" x2="1240" y2="530" stroke="#18334c" stroke-width="3" marker-end="url(#a)"/>
+<line x1="1400" y1="610" x2="1400" y2="700" stroke="#6541a5" stroke-width="3" marker-end="url(#a)"/>
+</svg>
+<div class="b" style="left:60px;top:170px;width:270px;height:160px"><h3>患者・医師</h3><p>ふだんどおり<br>AI に相談する</p></div>
+<div class="b dark" style="left:555px;top:160px;width:490px;height:175px"><div class="tag" style="color:#9fd3f5;border-color:#9fd3f5">pentect 型プロキシ（Rust）</div><h3>記録の境界</h3><p>AI とのやり取りの途中で、<br>「何を読んだか」「何を決めたか」を記録</p></div>
+<div class="b" style="left:1270px;top:170px;width:280px;height:160px"><h3>AI エージェント</h3><p>処方の下書きを作る</p></div>
+<div class="t" style="left:815px;top:370px">参照ログ（非公開・手元に残る）</div>
+<div class="b pub" style="left:40px;top:445px;width:300px;height:175px"><h3>公開される指紋</h3><p style="font-size:19px">資料の root（発行元が出す）<br>ポリシーの指紋<br>（作者と理由つき）</p></div>
+<div class="b dark" style="left:555px;top:450px;width:490px;height:165px"><div class="tag" style="color:#9fd3f5;border-color:#9fd3f5">Rust の芯 ／ 同じ芯を zkVM で</div><h3>検証器</h3><p>決める前に、決められた資料の節を<br>読んだかを調べる</p></div>
+<div class="t" style="left:1060px;top:490px;font-size:18px">判定と証明だけ</div>
+<div class="b" style="left:1240px;top:450px;width:320px;height:160px"><h3>保険会社など</h3><p>中身を見ずに<br>「確かめた」ことを受け取る</p></div>
+<div class="b sw" style="left:60px;top:700px;width:1500px;height:150px;text-align:left;padding:18px 28px">
+<h3>スイッチ：結果は三つに分けて出すだけ。使うかどうかは人が決める</h3>
+<span class="pill" style="color:#1b7a4a;border-color:#1b7a4a">満たす</span><span class="pill" style="color:#18334c;border-color:#18334c">未参照</span><span class="pill" style="color:#6541a5;border-color:#6541a5">棄権（人が確かめる）</span>
+<span style="font-size:20px;color:#516575;margin-left:16px">支払いに使うかは、保険会社と加入者が決める。機械は可否を自動で決めない。</span></div>
+</div></body></html>

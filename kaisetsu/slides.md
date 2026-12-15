@@ -1,0 +1,2040 @@
+<div class="cover">
+<p class="eyebrow">全国情報教育コンテスト 2026 ・ 作品説明補足資料（解説、約 100 分）</p>
+<h1>SWITCHA-Kakehashi</h1>
+<p class="subtitle">見るべき資料を、判断の前に見たのか</p>
+<p class="authors"><strong>村上 大岳</strong></p>
+<p class="agenda-line screen-only">→ / スペースで次へ ・ ← で前へ ・ S で発表者メモ ・ Esc で一覧</p>
+</div>
+
+Note:
+全国情報教育コンテスト 2026 の応募作品、SWITCHA-Kakehashi の解説です。書類と一緒に読んでもらう前提で、5 分に縮めず、考えた順番と作ったものを全部並べました。目安は 100 分です。
+
+---
+
+<p class="section-tag">この解説について</p>
+
+## 応募用紙に書ききれない理想形を、ここで全部見せる
+
+<div class="grid">
+<div class="panel"><p class="label">応募用紙（pptx）</p><p>枚数と字数が限られる。<br>欄ごとに、要点だけを書いた。</p></div>
+<div class="panel blue"><p class="label">この解説（約 100 分）</p><p>考えた道筋、目指す理想形、<br>作ったものと、<strong>確かめきれなかった所</strong>まで。</p></div>
+</div>
+
+<p class="message">発表用の短いスライドとは別に、<strong>書類と一緒に読む</strong>ためのもの。</p>
+
+<p class="takeaway">応募用紙の各欄は、次の表の章で詳しく書いた。</p>
+
+Note:
+この解説は、応募用紙の pptx では枚数と字数の都合で書ききれない理想形を、全部見せるためのものです。発表用の短いスライドとは別に、書類と一緒に読んでもらう前提で作りました。次の表に、応募用紙のどの欄が、この解説のどの章に当たるかを並べます。
+
+---
+
+<p class="section-tag">この解説について</p>
+
+<h2 style="margin-bottom:14px">応募用紙の欄と、この解説の章</h2>
+
+<table class="compact" style="font-size:17px;margin-top:0">
+<tr><th>応募用紙の欄</th><th>この解説で詳しく書いたこと</th><th>章</th></tr>
+<tr><td>作品概要（一言キャッチ・課題・仕組み・工夫）</td><td>三つの答えと、答えごとに頼る前提</td><td>序・5・6</td></tr>
+<tr><td>出発点（Szabo「The God Protocols」）</td><td>神様のプロトコルと、その限界</td><td>2</td></tr>
+<tr><td>作品詳細①（課題・背景）</td><td>もやもやから、問いが変わるまで</td><td>1</td></tr>
+<tr><td>作品詳細②（利用シーンと価値・波及効果・将来の構想）</td><td>Sumi の 5 場面とのつながり、これからの構想</td><td>7・14</td></tr>
+<tr><td>作品詳細③（開発概要・証明技術の選び方）</td><td>部品の理論と選び方、三つの証明系と測った数値</td><td>3・4・8</td></tr>
+<tr><td>作品詳細④（システム構成図）</td><td>構成図を 1 枚まるごと（第 5 章の最初）</td><td>5</td></tr>
+<tr><td>作品詳細⑤（処理の流れ）</td><td>表・ポリシー・ログと、三値</td><td>5</td></tr>
+<tr><td>作品詳細⑥⑦（作品の形・見せ方）</td><td>動くデモ、画面、スイッチ盤、まるみえ</td><td>6・9</td></tr>
+<tr><td>作品詳細⑧（探究のプロセス）</td><td>会話とメモ、Lean、結論「何も分からなくなった」</td><td>1・9・13</td></tr>
+<tr><td>作品詳細⑨（倫理・法的遵守）</td><td>性能・セキュリティ・プライバシー・法律の点検</td><td>10</td></tr>
+<tr><td>参考（先行研究の思考モデル）</td><td>借りた考え方と、作ったもの</td><td>12・references.md</td></tr>
+</table>
+
+Note:
+応募用紙の欄ごとに、どの章を読めば詳しく分かるかの対応です。
+
+---
+
+## 目次
+
+<div class="agenda-list two">
+<div class="agenda-row"><span class="no">1</span><span class="name">世界線：Sumi からここまで</span><span class="desc">会話とメモを引用しながら、問いがどう動いたかをたどる</span></div>
+<div class="agenda-row"><span class="no">8</span><span class="name">三つの証明系で動かす</span><span class="desc">RISC Zero・Groth16・leanVM</span></div>
+<div class="agenda-row"><span class="no">2</span><span class="name">出発点：神様のプロトコル</span><span class="desc">Szabo の二つのモデルと、その限界</span></div>
+<div class="agenda-row"><span class="no">9</span><span class="name">Lean：研究活動の続きとして</span><span class="desc">芯の定理だけを検査した</span></div>
+<div class="agenda-row"><span class="no">3</span><span class="name">部品の理論</span><span class="desc">電子署名・証明・ゼロ知識性</span></div>
+<div class="agenda-row"><span class="no">10</span><span class="name">四つの観点での点検</span><span class="desc">性能・セキュリティ・プライバシー・法律</span></div>
+<div class="agenda-row"><span class="no">4</span><span class="name">部品の選び方</span><span class="desc">秘密を持つのは何人か、計算するのは誰か</span></div>
+<div class="agenda-row"><span class="no">11</span><span class="name">前提の台帳と SWITCHA</span><span class="desc">機械が閉じられない前提に名前を付ける</span></div>
+<div class="agenda-row"><span class="no">5</span><span class="name">Kakehashi の仕組み</span><span class="desc">表・ポリシー・ログから、三値と頼る前提へ</span></div>
+<div class="agenda-row"><span class="no">12</span><span class="name">先行研究から、低いレイヤへ</span><span class="desc">どの研究の思考モデルを借り、何を作ったか</span></div>
+<div class="agenda-row"><span class="no">6</span><span class="name">デモ</span><span class="desc">ブラウザの中で、検証器を動かす</span></div>
+<div class="agenda-row"><span class="no">13</span><span class="name">結論：何も分からなくなった</span><span class="desc">確かめる道具を、誰が確かめるのか</span></div>
+<div class="agenda-row"><span class="no">7</span><span class="name">Sumi の 5 場面から</span><span class="desc">前の作品の場面が、どうつながったか</span></div>
+<div class="agenda-row"><span class="no">14</span><span class="name">これから</span><span class="desc">ここから先は未実装の構想</span></div>
+</div>
+
+Note:
+14 の章で進めます。左の列が前半、右の列が後半です。
+
+---
+
+<p class="section-tag">序</p>
+
+## 誰が言うかより、何が確かめられたか
+
+<p class="lead">ただし、確かめる道具も、誰かが確かめなければならない。</p>
+
+<div class="flow two">
+<div class="panel"><p class="label">芯</p><p class="big">何が確かめられたか</p></div>
+<div class="arrow">→</div>
+<div class="panel purple"><p class="label">でも</p><p class="big">道具は誰が確かめる？</p></div>
+</div>
+
+<p class="takeaway">だから、<strong>三つに分けて返す</strong>。</p>
+
+Note:
+作品の芯は、この一行です。誰が言うかより、何が確かめられたか。
+ただし、確かめる道具も、誰かが確かめなければならない。だから、三つに分けて返します。
+
+---
+
+<p class="section-tag">序</p>
+
+## 三つの答え
+
+| 答え | 意味 |
+|---|---|
+| **満たす** | 求められた節を、判断の前に、本物の版で読んだ |
+| **未参照** | 求められた節を、判断の前に読んでいない |
+| **棄権** | 証拠が足りない。機械は決めず、人に返す |
+
+<p class="small muted">節＝資料の一区切り。本物の版＝発行元が公開した最新の版。</p>
+
+<p class="takeaway">そして、残った前提を <strong>誰が引き受けたか</strong> まで残す。</p>
+
+Note:
+答えは合否ではなく三つです。そして、残った前提を誰が引き受けたかまで残します。
+
+---
+
+<div class="chapter">
+<p class="no">第 1 章</p>
+<h1>世界線：Sumi からここまで</h1>
+<p class="desc">会話とメモを引用しながら、問いがどう動いたかをたどる</p>
+</div>
+
+Note:
+第 1 章では、会話とメモを引用しながら、問いがどう動いたかをたどります。
+
+---
+
+<p class="section-tag">世界線</p>
+
+## 最初にあったのは、もやもやだった
+
+<p><span class="term">安全</span><span class="term">AI</span><span class="term">正しい</span><span class="term">優秀</span></p>
+
+<p class="takeaway">どれも、<strong>中身を見る手間を省くための札</strong>。</p>
+
+Note:
+最初にあったのは、もやもやでした。「安全」「AI」「正しい」「優秀」。
+ラベルは、中身を見ないための近道です。賛成も反対も、札だけで決めている点では同じ形をしています。「AI 賛成」と「AI 反対」は、どちらも中身を見ていません。
+
+---
+
+<p class="section-tag">世界線</p>
+
+## 否定したいのは、権威そのものではない
+
+<div class="grid">
+<div class="panel blue"><p class="label">残したいもの</p><p>信頼のチェーン。<br>全銀ネットのような中央集権のトラストモデルは、設計として価値がある。</p></div>
+<div class="panel purple"><p class="label">崩したいもの</p><p>肥大化して<br><strong>「誰々が言ったから」になった部分</strong></p></div>
+</div>
+
+<p class="takeaway">全体を壊すのではなく、肥大化した隅から崩す。</p>
+
+Note:
+否定したいのは、権威そのものではありません。肥大化して「誰々が言ったから」になった部分です。
+信頼のチェーンは存在するべきです。全銀ネットのような中央集権のトラストモデルは、設計として価値があります。問題は、信頼が極度に肥大化して、何に基づくかが見えなくなった状態です。だから全体を壊すのではなく、肥大化した隅から崩します。
+
+---
+
+<p class="section-tag">世界線</p>
+
+## 前の作品 Sumi：暗号を使えば、確かめられる
+
+<div class="grid lt">
+<div class="panel blue">
+<p class="big-number" style="font-size:72px">Sumi</p>
+<p class="small">全国情報教育コンテスト<br>愛知県大会 ・ 優秀賞</p>
+</div>
+<div>
+<p>個人情報を渡す場面に、暗号を当てはめた。</p>
+<ul>
+<li>中身を渡さずに、入ってはいけない言葉がないことを確かめる</li>
+<li>承認した版と一字も違わないことを確かめる</li>
+<li>Lean（証明を機械で検査する言語）による自動の検査も入れた</li>
+</ul>
+</div>
+</div>
+
+<p class="takeaway">どの場面でも「<strong>中身を渡さずに確かめる</strong>」を示した。</p>
+
+Note:
+前の作品は Sumi です。全国情報教育コンテストの愛知県大会で優秀賞をもらいました。
+Sumi は、個人情報を渡す場面に暗号を当てはめた作品です。中身を渡さずに、入ってはいけない言葉がないことを確かめる。承認した版と一字も違わないことを確かめる。Lean による自動の検査も入れました。
+
+---
+
+<p class="section-tag">世界線</p>
+
+## Sumi の 5 つの場面
+
+<table class="compact">
+<tr><th>場面</th><th>試作</th><th>何をしたか</th></tr>
+<tr><td><strong>学校</strong></td><td>文書の証明・Write・Gate・Prove</td><td>文書を見せずに、指定した言葉が入っていないことを示す</td></tr>
+<tr><td><strong>AI エージェント</strong></td><td>Sumi Agent Runtime</td><td>AI の操作を、署名つきの決まりと 1 か所の関門で止める</td></tr>
+<tr><td><strong>医療</strong></td><td>選択的開示</td><td>病院の検査結果から、患者が選んだ項目だけを見せる</td></tr>
+<tr><td><strong>企業・社会</strong></td><td>秘匿の共同購入・共同配送</td><td>各社の数量を明かさず、合計だけを出す</td></tr>
+<tr><td><strong>AI への境界</strong></td><td>Sumi Boundary</td><td>AI に送る前に、秘密の値を別の記号に置き換える</td></tr>
+</table>
+
+<p class="takeaway purple">各試作は独立した実装。<strong>すべて架空データ専用・外部監査は受けていない</strong>。</p>
+
+<p class="source">Sumi（前の作品）：github.com/sururu-k/zenjoukon-2 ・ 公開デモ：sururu-k.github.io/zenjoukon-2/document-proof/ 、/survey-demo.html</p>
+
+Note:
+Sumi は、学校、AI エージェント、医療、企業・社会、AI への境界の 5 場面で、暗号を実際に動かした研究用の試作の集まりです。各試作は独立した実装で、共通の暗号プロトコルを共有する製品ではありません。すべて架空データ専用で、外部の監査は受けていません。
+5 場面それぞれが SWITCHA-Kakehashi のどこにつながったかは、第 7 章で一つずつ見ます。
+
+---
+
+<p class="section-tag">世界線</p>
+
+## Sumi の画面：渡す前に、条件を証明する
+
+<div class="figure shot">
+<img style="height:350px" src="img/sumi-document-proof.png" alt="Sumi の文書の証明の画面。指定した言葉が文書に含まれないことを、文書を見せずに検証する実験。架空データでの実験であること、外部監査を受けていないことが書かれている">
+<p class="caption">Sumi（前の作品）の画面：文書の証明（sururu-k.github.io/zenjoukon-2/document-proof/）</p>
+</div>
+
+<p class="takeaway purple">UTF-8 で 512 バイト以内・最大 4 語・バイトの完全一致だけを調べる<strong>最小実験</strong>。</p>
+
+Note:
+Sumi の文書の証明の画面です。指定した言葉が文書に含まれないことを、文書を見せずに検証します。
+ただし、これは配管をブラウザで動かす最小実験です。対象は UTF-8 で 512 バイト以内の文書、最大 4 語、各 16 バイト以内のバイトの完全一致だけです。表記ゆれや画像、指定していない個人情報は調べません。確認する人に原文を渡してよいなら、grep で足ります。
+
+---
+
+<p class="section-tag">世界線</p>
+
+## 講評を聞いた
+
+> 理論的に素晴らしいものも、それによってどんな便利なことができるのか、将来どうなるのかまで
+
+<p class="source">愛知県大会の講評</p>
+
+<p class="takeaway">足りなかったのは、社会実装ではなく <strong>逆説</strong>。</p>
+
+Note:
+講評を聞きました。足りなかったのは、社会実装ではなく、逆説だと思いました。
+自分はこう読みました。理想の世界、つまり全員が確かめられる世界と、信用がすでに崩れている現実の間にある矛盾を、語れていなかった。
+
+---
+
+<p class="section-tag">世界線</p>
+
+## 確かめる仕組みを突き詰めると、最後は誰かを信じるしかない
+
+<div class="chain"><span class="node">サイトの証明書</span><span class="to">→</span><span class="node">…</span><span class="to">→</span><span class="node">ルート証明書</span><span class="to">→</span><span class="node" style="color:var(--purple)">自分で自分に署名</span></div>
+
+<p class="takeaway">HTTPS の信頼の連鎖は、<strong>自己署名のルート証明書</strong>で終わる。</p>
+
+Note:
+確かめる仕組みを突き詰めると、最後は誰かを信じるしかない所に行き着きます。HTTPS の信頼の連鎖は、自己署名のルート証明書で終わります。
+
+---
+
+<p class="section-tag">世界線</p>
+
+## 友人の fab と話した
+
+> 人類の研究（広義に科学）における価値基準には明確な正解がない。動的で、アートの歴史と似た側面がある
+
+<p class="source">fab との対話</p>
+
+> 「存在する」を「何をもって区別できるか」と普遍的に考えられるか（※自然）を考えながら考える
+
+<p class="source">fab との対話</p>
+
+<p class="takeaway">確かめるとは、<strong>区別する</strong>こと。</p>
+
+Note:
+友人の fab と話しました。
+何に価値を置くかは、時代とともに動く。だから「確かめられるか」だけでは足りず、何を、なぜ確かめるのかを設計しなければならない、と考えるようになりました。
+構成的数学では、存在は「作って示せること」であり、「区別できる」を基本の概念に置く流儀もあります。確かめるとは区別することだ、という見方につながりました。
+
+---
+
+<p class="section-tag">世界線</p>
+
+## 権威は、検証の圧縮
+
+<p class="source" style="margin-top:0">村上のメモ</p>
+
+<p><span class="term">実績</span><span class="term">査読</span><span class="term">学位</span><span class="term">制度</span><span class="term">再現性</span></p>
+
+<p class="takeaway">一人一人が行うべき検証を、<strong>楽に運ぶための圧縮</strong>。</p>
+
+Note:
+自分のメモです。権威は、検証の圧縮。実績、査読、学位、制度、再現性。どれも、一人一人が行うべき検証を、楽に運ぶための圧縮です。
+
+---
+
+<p class="section-tag">世界線</p>
+
+## 圧縮は暮らしを楽にし、必ず何かを失う
+
+<div class="grid eq">
+<div class="panel blue"><p class="label">うまく働くと</p><p class="big">賢くない人が、賢くないまま、今日の夕食を楽しめる</p></div>
+<div class="panel purple"><p class="label">でも</p><p class="big">最初に落ちるのは<br>「何について」</p></div>
+</div>
+
+<p class="takeaway">範囲の抜けた圧縮が、ほかの分野にまで使われる。これが <strong>肥大化</strong>。</p>
+
+Note:
+圧縮の目的は、一人一人がすべてを確かめなくても暮らせることです。賢くない人が、賢くないまま、今日の夕食を楽しめる。圧縮がうまく働いているとは、このことです。
+でも、圧縮は必ず何かを失います。最初に落ちるのは「何について」です。
+範囲の抜けた圧縮が、ほかの分野にまで使われる状態が、肥大化です。AI の時代は、圧縮される量が増え、文脈の抜けは静かに進みます。損をするのは、確かめない人です。だから、動いているうちに手を打ちます。
+
+---
+
+<p class="section-tag">世界線</p>
+
+## 思考モデル：神様を、部品で肩代わりする
+
+> 信頼できる第三者　仮想の信頼できる計算機へ置き換える神様を　副次的な要素で擬似的に出現させる
+
+<p class="source">村上のメモ（原文のまま）</p>
+
+<p class="takeaway">一つの絶対的な何かではなく、<strong>部品の組み合わせ</strong>で、神様の役を肩代わりする。</p>
+
+Note:
+思考モデルです。一つの絶対的な何かではなく、部品の組み合わせで、神様の役を肩代わりする。
+署名、証明、ゼロ知識性、閾値署名、台帳。こうした部品の組み合わせで、神様の役を少しずつ肩代わりさせます。肩代わりしきれない所は、隠さずに残し、人が引き受けます。
+
+---
+
+<p class="section-tag">世界線</p>
+
+## 問いが変わった
+
+| | 問い |
+|---|---|
+| Sumi のころ | どうやって確かめるか |
+| いま | なぜ確かめるのか。何を確かめると決めるのは誰か。確かめた結果が間違いかどうかは、どの世界から見て言えるのか |
+
+<p class="takeaway">見落としていたのは、確かめる道具そのものが、<strong>自分を保証できない</strong>こと。</p>
+
+Note:
+問いが変わりました。Sumi のころは、どうやって確かめるか。いまは、なぜ確かめるのか、何を確かめると決めるのは誰か、確かめた結果が間違いかどうかは、どの世界から見て言えるのか。
+見落としていたのは、確かめる道具そのものが、自分を保証できないことです。
+
+---
+
+<p class="section-tag">世界線</p>
+
+## 実装を終えた日に
+
+> 何を・何が・なぜ保証しているかを詰めたら、何も分からなくなった
+
+<p class="source">村上の考え（実装を終えた日のメモ）</p>
+
+<p class="takeaway">この「分からなくなった」を、第 13 章でそのまま結論として出す。</p>
+
+Note:
+この「分からなくなった」を、第 13 章でそのまま結論として出します。
+
+---
+
+<div class="chapter">
+<p class="no">第 2 章</p>
+<h1>出発点：神様のプロトコル</h1>
+<p class="desc">Nick Szabo, 1997 「The God Protocols」</p>
+</div>
+
+Note:
+出発点は、Nick Szabo が 1997 年に書いた The God Protocols です。
+
+---
+
+<p class="section-tag">出発点</p>
+
+## 信頼できる第三者を、数学で置き換えられるか？
+
+<div class="figure">
+<img style="height:270px" src="img/szabo-god-protocols.png" alt="左：全員が信頼する第三者に秘密を預ける図。右：暗号のプロトコルで、互いに信頼できる仮想の計算機を作る図">
+<p class="caption">図：Nick Szabo "The God Protocols"（1997）の二つのモデル。gubsheep "Programmable Cryptography (Part 1)"（0xPARC、2024）に掲載された図を並べた</p>
+</div>
+
+<p class="small center">左：全員が第三者に秘密を預ける ／ 右：第三者を、<strong>数学の仮想の計算機</strong>に置き換える</p>
+
+<p class="takeaway">Sumi は、この <strong>右側</strong> を作った。</p>
+
+Note:
+左は、全員が信頼できる第三者に秘密を預ける世界。右は、その第三者を数学の仮想の計算機に置き換える世界です。Sumi は、この右側を作りました。
+
+---
+
+<p class="section-tag">出発点</p>
+
+## でも、Szabo 自身が限界を書いている
+
+<div class="grid">
+<div class="panel"><p class="label">Szabo「The God Protocols」の要約</p><p>仮想の計算機は、<br><strong>仕様と入力に書かれたこと</strong>しかできない</p></div>
+<div class="panel purple"><p class="label">だから</p><p>入力が現実を正しく記録しているかは、<br><strong>証明の外</strong>にある</p></div>
+</div>
+
+<p class="takeaway purple">置き換えた数学も、<strong>新しい「神様」</strong>になる。</p>
+
+Note:
+でも、Szabo 自身が限界を書いています。仮想の計算機は、仕様と入力に書かれたことしかできない。入力が現実を正しく記録しているかは、証明の外にあります。
+証明を作る前に、都合の悪いログが消されていれば、入力そのものが現実を表しません。証明は正しく通ります。
+置き換えた数学も、新しい「神様」になります。
+
+---
+
+<p class="section-tag">出発点</p>
+
+## 特定用途の暗号から、プログラムできる暗号へ
+
+<div class="flow two">
+<div class="panel"><p class="label">特定用途の暗号</p><p class="big">署名、公開鍵暗号</p><p class="small">一つの操作に暗号の保証を付ける</p></div>
+<div class="arrow">→</div>
+<div class="panel blue"><p class="label">プログラムできる暗号</p><p class="big">ゼロ知識証明、MPC、FHE</p><p class="small">任意の計算に保証を付けられる</p></div>
+</div>
+
+<div class="grid three">
+<div class="panel"><p class="small"><strong>ゼロ知識証明</strong>：中身を見せずに、正しいことだけを示す</p></div>
+<div class="panel"><p class="small"><strong>MPC</strong>：秘密を持ち寄り、見せ合わずに計算する</p></div>
+<div class="panel"><p class="small"><strong>FHE</strong>：暗号のまま計算する</p></div>
+</div>
+
+<p class="source">gubsheep "Programmable Cryptography (Part 1)"（0xPARC、2024）</p>
+
+Note:
+gubsheep が 2024 年に書いた Programmable Cryptography です。署名や公開鍵暗号のような特定用途の暗号は、一つの操作に暗号の保証を付けます。ゼロ知識証明、MPC、FHE のようなプログラムできる暗号は、任意の計算に保証を付けられます。
+
+---
+
+<p class="section-tag">出発点</p>
+
+## Web の大半は、すでに HTTPS と DKIM の署名を通っている
+
+<div class="figure">
+<img src="img/0xparc-mathematical_computer.png" alt="The mathematical computer の図。TLS Notary と ZK wire で Web につながり、FHE-MPC、ORAM、Ethereum、暗号の AI を部品とする">
+<p class="caption">図：gubsheep "Programmable Cryptography (Part 1)"（0xPARC、2024）より「The mathematical computer」</p>
+</div>
+
+Note:
+Web の大半は、すでに HTTPS と DKIM の署名を通っています。gubsheep の記事の結びにある指摘です。署名された元データは、すでに世界にある。ここは第 14 章の構想につながります。
+
+---
+
+<div class="chapter">
+<p class="no">第 3 章</p>
+<h1>部品の理論</h1>
+<p class="desc">電子署名・証明・ゼロ知識性</p>
+</div>
+
+Note:
+第 3 章は部品の理論です。電子署名、証明、ゼロ知識性。
+
+---
+
+<p class="section-tag">部品の理論</p>
+
+## この三つは、混同されやすい
+
+<div class="grid three">
+<div class="panel"><p class="label">電子署名</p><p class="big">誰が言ったか</p></div>
+<div class="panel blue"><p class="label">証明</p><p class="big">主張が正しいこと</p></div>
+<div class="panel purple"><p class="label">ゼロ知識性</p><p class="big">正しいこと <u>以外</u> を、何も教えない</p></div>
+</div>
+
+<p class="takeaway">本作は、この区別を <strong>設計の芯</strong> にした。</p>
+
+Note:
+この三つは混同されやすいので、本作はこの区別を設計の芯にしました。
+電子署名は、誰が言ったか。鍵を持つ者が、この内容に同意した、ということです。壊れると、なりすましが起きます。Kakehashi では、発行元が資料の root を公開するときと、委員会が前提の受け入れに署名するときに使います。
+証明は、主張が正しいこと。ゼロ知識性は、正しいこと以外を、何も教えないことです。
+
+---
+
+<p class="section-tag">部品の理論</p>
+
+## 証明の二つの性質
+
+<div class="grid">
+<div class="panel blue"><p class="label">完全性</p><p class="big">主張が正しければ、検証に通る</p></div>
+<div class="panel blue"><p class="label">健全性</p><p class="big">主張が誤りなら、検証に通らない</p></div>
+</div>
+
+<p class="takeaway purple">健全性が壊れると、偽の主張が通る（<strong>偽造</strong>）。</p>
+
+Note:
+証明には二つの性質があります。完全性は、主張が正しければ検証に通ること。健全性は、主張が誤りなら検証に通らないことです。壊れると、偽の主張が通ります。偽造です。
+
+---
+
+<p class="section-tag">部品の理論</p>
+
+## 三つは、保証するものが違う
+
+| | 何を保証するか | 壊れると | Kakehashi で使う所 |
+|---|---|---|---|
+| **電子署名** | 誰が言ったか | なりすまし | 資料の root の公開、前提の受け入れ（FROST、3 人中 2 人） |
+| **証明** | 主張が正しいこと | 偽造 | 節が公式の表に入る（Merkle）、参照の順序、三値の判定（zkVM） |
+| **ゼロ知識性** | それ以外を教えない | 秘密が漏れる | どの節を読んだかを隠す（Groth16） |
+
+Note:
+三つは、保証するものが違います。Kakehashi では、それぞれ別の所で使っています。
+
+---
+
+<p class="section-tag">部品の理論</p>
+
+## ゼロ知識性は、どう定義されるか
+
+<div class="flow two">
+<div class="panel"><p class="label">検証者が見るもの</p><p class="big">証明者とのやりとり</p></div>
+<div class="arrow">=</div>
+<div class="panel blue"><p class="label">同じものが作れる</p><p class="big">秘密を知らない誰か<br>（シミュレータ）</p></div>
+</div>
+
+<p class="takeaway">だから、やりとりから秘密について <strong>何も学べない</strong>。</p>
+
+<p class="source">Goldwasser・Micali・Rackoff（STOC 1985）</p>
+
+Note:
+ゼロ知識性は、検証者が見るものは、秘密を知らない誰か、シミュレータでも作れる、と定義します。だから、やりとりから秘密について何も学べない、と定義します。
+
+---
+
+<p class="section-tag">部品の理論</p>
+
+## 健全性とゼロ知識性は、守る相手が逆を向いている
+
+<div class="grid">
+<div class="panel blue"><p class="label">健全性 は 検証者 を守る</p><p>証明者が嘘をついても通らない</p></div>
+<div class="panel purple"><p class="label">ゼロ知識性 は 証明者 を守る</p><p>検証者が欲張っても何も得られない</p></div>
+</div>
+
+<p class="takeaway">証明であることと、ゼロ知識であることは <strong>別の性質</strong>。</p>
+
+Note:
+守る相手が逆を向いています。健全性は検証者を守り、ゼロ知識性は証明者を守ります。証明であることと、ゼロ知識であることは、別の性質です。
+
+---
+
+<p class="section-tag">部品の理論</p>
+
+## 実装で、確かめてしまった：leanVM
+
+<div class="grid tl">
+<div>
+<p>leanVM（証明を速く作る仕組みの一つ）で、「この節は公式の資料に入っている」ことの証明を作った。</p>
+<p class="big-number">0.1<span class="unit">秒</span></p>
+<p class="number-caption">証明は通った</p>
+</div>
+<div class="panel purple"><p class="label">でも</p><p>証明は入力から決まる。</p><p>表（節の一覧）は公開されている。</p><p>誰でも全節について証明を作り直し、<strong>出された証明と突き合わせられる</strong>。</p></div>
+</div>
+
+Note:
+実装で、確かめてしまいました。leanVM で節の所属の確認を動かすと、証明は通りました。0.1 秒です。
+でも、証明は入力から決まります。表、つまり節の一覧は公開されています。誰でも全節について証明を作り直し、出された証明と突き合わせられます。
+
+---
+
+<p class="section-tag">部品の理論</p>
+
+## 証明だけから、どの節かが特定できた
+
+<div class="steps">
+<div class="s"><span class="no">1</span><span>同じ入力で二度作った証明は、<strong>同じバイト列</strong>だった</span></div>
+<div class="s"><span class="no">2</span><span>9 節すべてで作り直すと、一致したのは <strong>本当に読んだ節だけ</strong></span></div>
+</div>
+
+<p class="source">開発元の文書にも「not zero knowledge」と書かれている</p>
+
+<p class="takeaway purple">leanVM の証明は、<strong>ゼロ知識ではない</strong>。</p>
+
+Note:
+試したことです。同じ入力で二度作った証明は、同じバイト列でした。9 節すべてで作り直すと、一致したのは本当に読んだ節だけでした。証明だけから、どの節かが特定できました。開発元の文書にも「not zero knowledge」と書かれています。
+
+---
+
+<p class="section-tag">部品の理論</p>
+
+## 非対話にするとき：Fiat–Shamir
+
+<p class="small muted" style="margin-top:-12px">非対話＝やりとりをせず、証明を一度送るだけで済ませること</p>
+
+<div class="flow two">
+<div class="panel"><p class="label">対話</p><p class="big">検証者の乱数</p></div>
+<div class="arrow">→</div>
+<div class="panel blue"><p class="label">非対話</p><p class="big">それまでのやりとりの<strong>ハッシュ</strong></p></div>
+</div>
+
+<p class="takeaway purple">代わりに、<strong>ハッシュという共通の前提</strong>に頼る。</p>
+
+<p class="source">Fiat・Shamir（CRYPTO 1986）</p>
+
+Note:
+非対話にするときは、検証者の乱数を、それまでのやりとりのハッシュで置き換えます。
+便利になった代わりに、ハッシュ関数が乱数のようにふるまう、という全員で共有する外の前提に頼ります。「数学だけで閉じている」ように見える所にも、前提は残ります。本作の Merkle 木も、SHA-256 の衝突耐性に頼ります。これは台帳の前提の一つとして名前を付けました。
+
+---
+
+<p class="section-tag">部品の理論</p>
+
+## zkSNARK が証明すること
+
+<p class="formula">∃w : R(y, w) = 1</p>
+
+<p class="small center muted">zkSNARK＝短いゼロ知識証明。y は公開の値、w は秘密の値、R は検査。</p>
+
+<p class="message center"><strong>検査 R を満たす秘密を知っている</strong> ことだけ</p>
+
+<p class="takeaway purple">R が正しい検査かは、<strong>証明しない</strong>。</p>
+
+<p class="source">Groth（EUROCRYPT 2016）ほか</p>
+
+Note:
+zkSNARK が証明するのは、検査 R を満たす秘密を知っていることだけです。R が正しい検査かは、証明しません。
+
+---
+
+<p class="section-tag">部品の理論</p>
+
+## 書き忘れた回路は、証明が通るのに何も保証しない
+
+<p class="small muted" style="margin-top:-12px">回路＝証明で調べる計算を、式の集まりとして書いたもの</p>
+
+<div class="grid">
+<div class="panel"><p class="label">AND を書くなら</p><p class="formula" style="font-size:48px;margin:10px 0">ab − c = 0</p></div>
+<div class="panel blue"><p class="label">別に入れておく</p><p class="formula" style="font-size:48px;margin:10px 0">b(b − 1) = 0</p><p class="small center">a, b が 0 か 1 であることを縛る</p></div>
+</div>
+
+<p class="takeaway purple">右を書き忘れると、<strong>証明は通るのに、何も保証しない</strong>。</p>
+
+Note:
+たとえば AND を ab − c = 0 と書くなら、a, b が 0 か 1 であることを、b(b − 1) = 0 のように別に入れておきます。書き忘れた回路は、証明が通るのに何も保証しません。
+
+---
+
+<p class="section-tag">部品の理論</p>
+
+## 実際に起きた：CVE-2026-54496
+
+<div class="grid lt">
+<div class="panel purple">
+<p class="label">Zcash Orchard</p>
+<p class="big">CVE-2026-54496</p>
+<p class="small">GHSA-ww9q-8r59-xv46</p>
+<p class="big-number purple" style="font-size:64px">約 4 年</p>
+<p class="small">2022 年 5 月の導入から<br>2026 年 5 月に見つかるまで</p>
+</div>
+<div>
+<ul>
+<li>halo2 の回路で、スカラー倍の基点を witness として置くだけで、<strong>一致を制約していなかった</strong></li>
+<li>悪意ある証明者は、基点をすり替えた正しい証明を作れた</li>
+<li class="small">要するに：大事な値を<strong>縛り忘れていた</strong>（witness＝証明する人だけが知る値。halo2＝Zcash の証明の仕組み）</li>
+</ul>
+<p class="source">緊急の修正と NU6.2 のハードフォークで直された。悪用の証拠は見つかっていないと報告されている</p>
+</div>
+</div>
+
+Note:
+実際に起きました。Zcash Orchard の CVE-2026-54496 です。halo2 の回路で、スカラー倍の基点を witness として置くだけで、一致を制約していませんでした。悪意ある証明者は、基点をすり替えた正しい証明を作れました。2022 年 5 月の導入から、2026 年 5 月に見つかるまで約 4 年です。緊急の修正と NU6.2 のハードフォークで直され、悪用の証拠は見つかっていないと報告されています。
+
+---
+
+<p class="section-tag">部品の理論</p>
+
+## 壊れたのは、ゼロ知識性ではなく健全性
+
+<div class="flow two">
+<div class="panel purple"><p class="label">中身を隠す仕組みなので</p><p class="big">過去に悪用されたかを確かめる方法がない</p></div>
+<div class="arrow">→</div>
+<div class="panel"><p class="label">つまり</p><p class="big">見せずに確かめる仕組みは、自分の失敗も見せない</p></div>
+</div>
+
+<p class="takeaway purple">見せずに確かめる仕組みは、<strong>自分の失敗も見せない</strong>。</p>
+
+Note:
+壊れたのは、ゼロ知識性ではなく、健全性でした。中身を隠す仕組みなので、過去に悪用されたかを確かめる方法がありません。見せずに確かめる仕組みは、自分の失敗も見せません。
+
+---
+
+<p class="section-tag">部品の理論</p>
+
+## MPC：出力を公開してよいかは、暗号の外の問い
+
+<ul>
+<li>複数の人が、秘密を持ち寄って計算する（Yao 1986、Goldreich・Micali・Wigderson 1987）</li>
+<li>安全性は「信頼できる第三者 T が計算してくれる <strong>理想世界</strong>」と比べて定める</li>
+<li>理想世界でも出力から分かることは、現実でも分かってよい</li>
+</ul>
+
+<p class="takeaway purple">出力を公開してよいかは、<strong>暗号の外の問い</strong>。</p>
+
+Note:
+MPC です。複数の人が秘密を持ち寄って計算します。安全性は、信頼できる第三者 T が計算してくれる理想世界と比べて定めます。理想世界でも出力から分かることは、現実でも分かってよい。
+平均の給与を公開すると決めた時点で、ほかの 2 人の給与を知る人には、残り 1 人の給与が分かります。それを許すかどうかは、プロトコルではなく、価値の議論で決まります。
+
+---
+
+<p class="section-tag">部品の理論</p>
+
+## FHE：暗号化したまま、計算を任せる
+
+<ul>
+<li>暗号化したまま、計算を任せる（Gentry、STOC 2009）</li>
+<li><strong>計算式そのものに価値がある</strong>場面に向く（ゲノム解析など）</li>
+<li>ただし従来の FHE は、サーバーが手順どおりに動く前提に立つ</li>
+</ul>
+
+> 悪意あるサーバーは、不正な暗号文へのクライアントの反応を見て、鍵を回復できる（要旨）
+
+<p class="source">Knabenhans ほか「vFHE: Verifiable Fully Homomorphic Encryption」WAHC 2024</p>
+
+Note:
+FHE は、暗号化したまま計算を任せる技術です。計算式そのものに価値がある場面に向きます。ただし従来の FHE は、サーバーが手順どおりに動く前提に立ちます。悪意あるサーバーは、不正な暗号文へのクライアントの反応を見て、鍵を回復できる、という指摘があります。
+
+---
+
+<div class="chapter">
+<p class="no">第 4 章</p>
+<h1>部品の選び方</h1>
+<p class="desc">秘密を持つのは何人か。計算するのは誰か</p>
+</div>
+
+Note:
+第 4 章は部品の選び方です。
+
+---
+
+<p class="section-tag">部品の選び方</p>
+
+## 秘密を持つのは何人か、計算するのは誰か
+
+<table class="compact">
+<tr><th>状況</th><th>向く道具</th><th>本作では</th></tr>
+<tr><td>秘密を持つのは一人。結果が正しいことだけを示す</td><td>ゼロ知識証明</td><td><strong>これに当たる</strong></td></tr>
+<tr><td>複数の人が秘密を合わせて計算し、証明も付ける</td><td>MPC、co-SNARK（Ozdemir・Boneh 2022）</td><td>使っていない</td></tr>
+<tr><td>計算を任せ、複数の鍵の持ち主で復号する</td><td>Threshold FHE（Asharov ほか 2012）</td><td>使っていない</td></tr>
+<tr><td>任せた計算が正しいことも示す</td><td>検証つき FHE（Knabenhans ほか 2024）</td><td>将来の構想</td></tr>
+</table>
+
+<p class="takeaway">ログを持つのは、<strong>記録する側だけ</strong>。だから、ゼロ知識証明の道具だけで組んだ。</p>
+
+Note:
+秘密を持つのは何人か、計算するのは誰か。状況で道具が決まります。
+本作では、ログを持つのは記録する側だけです。隠したい入力を持つ人が一人なので、合成は今のところ要りません。だから、ゼロ知識証明の道具だけで組みました。
+
+---
+
+<p class="section-tag">部品の選び方</p>
+
+## ゼロ知識証明の中でも、分けた
+
+| 道具 | 向いていること | 本作での役 | セットアップ |
+|---|---|---|---|
+| RISC Zero（zkVM） | 回路を書かずに、Rust の実行を証明する | 検証器そのものを動かす | 不要 |
+| Circom + snarkjs（Groth16） | 小さく固定した主張。短い証明、安い検証 | 節の所属を、どの節かを隠して示す | 要る |
+| leanVM | 速い。ただしゼロ知識ではない | 隠す必要がない場面で、所属を示す | 不要 |
+
+<p class="source">RISC Zero：Bruestle ほか（2023）。Circom：Bellés-Muñoz ほか（IEEE TDSC 2023）</p>
+
+Note:
+ゼロ知識証明の中でも、道具を分けました。
+
+---
+
+<div class="chapter">
+<p class="no">第 5 章</p>
+<h1>Kakehashi の仕組み</h1>
+<p class="desc">表・ポリシー・ログから、三値と頼る前提へ</p>
+</div>
+
+Note:
+第 5 章は Kakehashi の仕組みです。
+
+---
+
+<p class="section-tag">仕組み</p>
+
+<div class="figure" style="margin-top:4px">
+<img style="height:570px" src="img/switcha-architecture.png" alt="システム構成図。患者・医師と AI エージェントのやり取りの途中に、pentect 型のプロキシ（記録の境界）を置き、何を読んだか・何を決めたかを記録する。参照ログは非公開で手元に残り、検証器（Rust の芯、同じ芯を zkVM で）が、公開される指紋（資料の root、ポリシーの指紋）を使って、決める前に決められた節を読んだかを調べる。外へ出るのは判定と証明だけで、保険会社などが中身を見ずに受け取る。結果は満たす・未参照・棄権の三つに分けて出し、使うかどうかは人が決める">
+<p class="caption">システム構成図（最初の設計：pentect 型プロキシ → zkVM の検証器 → 判定と証明だけ外へ、＋スイッチ）</p>
+</div>
+
+Note:
+システム構成図です。中身は手元に残し、外へ出るのは判定と証明だけです。
+患者や医師は、ふだんどおり AI に相談します。その途中に、pentect 型のプロキシを記録の境界として置き、何を読んだか、何を決めたかを記録します。参照ログは非公開のまま手元に残ります。
+検証器は Rust で書いた芯で、同じ芯を zkVM の中でも動かします。発行元が出す資料の root と、作者と理由つきのポリシーの指紋を使って、決める前に、決められた資料の節を読んだかを調べます。
+保険会社などに渡るのは、判定と証明だけです。結果は満たす・未参照・棄権の三つに分けて出すだけで、支払いに使うかは保険会社と加入者が決めます。機械は可否を自動で決めません。
+
+---
+
+<p class="section-tag">仕組み</p>
+
+## 入力は三つ、出力は三値と頼る前提
+
+<div class="flow">
+<div class="panel"><p class="label">入力</p><p class="big">表・ポリシー・ログ</p></div>
+<div class="arrow">→</div>
+<div class="panel navy"><p class="label">処理</p><p class="big" style="color:#fff">検証器</p></div>
+<div class="arrow">→</div>
+<div class="panel blue"><p class="label">出力</p><p class="big">三値と、頼る前提</p></div>
+</div>
+
+<div class="grid three">
+<div class="panel"><p class="small"><strong>表</strong>：資料の節の一覧と、その指紋（root）</p></div>
+<div class="panel"><p class="small"><strong>ポリシー</strong>：どの判断の前に、どの節を読むか</p></div>
+<div class="panel"><p class="small"><strong>ログ</strong>：何を読み、何を決めたかの記録</p></div>
+</div>
+
+<p class="takeaway">以下、① 表 → ② ポリシー → ③ ログ → 三値 の順に見る。</p>
+
+Note:
+入力は三つ、表・ポリシー・ログです。出力は、三値と、頼る前提です。
+
+---
+
+<p class="section-tag">仕組み</p>
+
+## ① 公式の表：資料を節に区切り、Merkle 木の root を公開する
+
+<div class="grid tl">
+<div>
+<ul>
+<li>各節を葉にして、SHA-256 の Merkle 木を作る</li>
+<li>参照した節には、<strong>兄弟ノードの列</strong>（所属の証明）を付ける</li>
+<li>root と証明だけで、その本文が公開された版に入っていると分かる</li>
+</ul>
+</div>
+<div class="panel blue"><p class="label">言葉</p><p class="small"><strong>ハッシュ</strong>：データから作る短い指紋</p><p class="small"><strong>Merkle 木</strong>：指紋を木の形に重ね、全体を一つの指紋（root）にまとめる</p><p class="small"><strong>所属の証明</strong>：資料全体を見ずに、節が入っていると示す</p></div>
+</div>
+
+<p class="source">Merkle（CRYPTO 1987）</p>
+
+Note:
+公式の表です。資料を節に区切り、Merkle 木の root を公開します。各節を葉にして、SHA-256 の Merkle 木を作ります。参照した節には、兄弟ノードの列、つまり所属の証明を付けます。root と証明だけで、その本文が公開された版に入っていると分かります。資料全体を見なくてよいのです。
+
+---
+
+<p class="section-tag">仕組み</p>
+
+## 細かい所：葉と内部のノードに、別の印を付ける
+
+<div class="lean-editor">
+<div class="filebar"><span>kakehashi/src/merkle.rs</span><span class="origin">抜粋</span></div>
+<div class="lean-code small">
+<div><span class="kw">pub fn</span> leaf_hash(section_id: &amp;str, text: &amp;str) -&gt; Hash {</div>
+<div>    <span class="kw">let mut</span> h = Sha256::new();</div>
+<div class="hl">    h.update([0x00]);                                   <span class="cm">// 葉の印</span></div>
+<div>    h.update((section_id.len() <span class="kw">as</span> u64).to_be_bytes());</div>
+<div>    h.update(section_id.as_bytes());</div>
+<div>    h.update(text.as_bytes());</div>
+<div>    h.finalize().into()</div>
+<div>}</div>
+<div><span class="kw">pub fn</span> node_hash(l: &amp;Hash, r: &amp;Hash) -&gt; Hash {</div>
+<div class="hl">    <span class="kw">let mut</span> h = Sha256::new(); h.update([0x01]);        <span class="cm">// 内部の印</span></div>
+<div>    h.update(l); h.update(r); h.finalize().into()</div>
+<div>}</div>
+</div>
+</div>
+
+<p class="source">内部のノードを葉と偽る攻撃を防ぐ。RFC 6962（Certificate Transparency）と同じ考え方</p>
+
+<p class="takeaway">版が変われば、<strong>root が変わる</strong>。</p>
+
+Note:
+細かい所です。葉には 0x00、内部のノードには 0x01 の印を付けます。内部のノードを葉と偽る攻撃を防ぐためで、RFC 6962、Certificate Transparency と同じ考え方です。
+版が変われば、root が変わります。古い版を読んだことは、root の違いで分かります。
+
+---
+
+<p class="section-tag">仕組み</p>
+
+## ② ポリシー：「この判断の前に、この節を読む」
+
+<div class="lean-editor">
+<div class="filebar"><span>kakehashi/examples/policy.json</span><span class="origin">要約</span></div>
+<div class="lean-code">
+<div>{</div>
+<div class="hl">  "author": <span class="str">"架空病院 薬事委員会"</span>,</div>
+<div class="hl">  "reason": <span class="str">"処方の前に、その薬の禁忌と相互作用を必ず確認する"</span>,</div>
+<div>  "rules": [{ "subject_prefix": <span class="str">"prescribe:"</span>,</div>
+<div>              "required": [<span class="str">"{arg}/contraindications"</span>,</div>
+<div>                           <span class="str">"{arg}/interactions"</span>] }]</div>
+<div>}</div>
+</div>
+</div>
+
+<p class="source">prescribe:aoba なら、aoba/contraindications と aoba/interactions を先に読む</p>
+
+<p class="takeaway"><strong>作者と理由は、必須</strong>。</p>
+
+Note:
+ポリシーは「この判断の前に、この節を読む」という規則です。作者と理由は必須です。
+規則が正しいかは、機械ではなく人が議論します。だから、誰が何のために書いたかを残します。ポリシーの指紋は公開し、二つのポリシーの差分を出す道具もあります。規則を弱めた所が見えます。
+
+---
+
+<p class="section-tag">仕組み</p>
+
+## ③ ログ：参照と判断が、起きた順に並んだもの
+
+<div class="lean-editor">
+<div class="filebar"><span>kakehashi/examples/trace_good.json</span><span class="origin">要約</span></div>
+<div class="lean-code small">
+<div>{"kind": <span class="str">"Reference"</span>, "section_id": <span class="str">"aoba/contraindications"</span>,</div>
+<div> "text": <span class="str">"架空薬アオバの禁忌：腎機能が高度に低下している人には用いない"</span>,</div>
+<div> "proof": {"index": 0, "path": [...]}, "root": <span class="str">"027c5810…"</span>}</div>
+<div>{"kind": <span class="str">"Reference"</span>, "section_id": <span class="str">"aoba/interactions"</span>, ...}</div>
+<div class="hl">{"kind": <span class="str">"Decide"</span>, "subject": <span class="str">"prescribe:aoba"</span>}</div>
+</div>
+</div>
+
+<p class="takeaway">普段の普通のログに、あとから所属の証明を付けられる（<code>record</code>）。</p>
+
+Note:
+ログは、参照と判断が起きた順に並んだものです。普段の普通のログに、あとから所属の証明を付けられます。record という機能です。
+
+---
+
+<p class="section-tag">仕組み</p>
+
+## 三つを検証器に通すと、三値が出る
+
+| 判定 | 条件 | 例 |
+|---|---|---|
+| **満たす** | 求められた節をすべて、判断より前に、所属の証明つきで参照した | 禁忌と相互作用を読んでから処方した |
+| **未参照** | 求められた節が、判断より前のログにない | 相互作用を読まずに処方した |
+| **棄権** | 証拠が足りず、機械は決めない | 本文が書き換えられている、古い版、規則がない |
+
+Note:
+三つを検証器に通すと、満たす、未参照、棄権の三値が出ます。
+
+---
+
+<p class="section-tag">仕組み</p>
+
+## なぜ「棄権」があるのか
+
+> 証拠が抑えられうるとき、期限つきのモニタは、健全・決定的・可用を同時には満たせない（要旨）
+
+<p class="source">Kekatos ほか "Sound Distributed Runtime Verification under Incomplete Evidence"（arXiv:2611.32868）定理 3.1</p>
+
+<p class="takeaway">分からないときに「分からない」と返すことが、<strong>健全さの一部</strong>。</p>
+
+Note:
+なぜ棄権があるのか。証拠が抑えられうるとき、期限つきのモニタは、健全・決定的・可用を同時には満たせない、という定理があります。分からないときに「分からない」と返すことが、健全さの一部です。
+
+---
+
+<p class="section-tag">仕組み</p>
+
+## 試したログ 5 種（架空の薬）
+
+| ログ | 起きたこと | 判定 |
+|---|---|---|
+| good | 禁忌と相互作用を読んでから処方 | **満たす** |
+| missing | 相互作用を見ずに処方 | **未参照** |
+| order | 処方したあとに参照 | **未参照** |
+| forged | 禁忌の本文を書き換えた | **棄権** |
+| stale | 古い版の表を見た | **棄権** |
+
+Note:
+架空の薬で、5 種のログを試しました。
+
+---
+
+<p class="section-tag">仕組み</p>
+
+## 逆数学の見方を借りる
+
+<div class="flow two">
+<div class="panel"><p class="label">逆数学</p><p class="big">ある定理に、最低限どの公理が要るか</p></div>
+<div class="arrow">→</div>
+<div class="panel blue"><p class="label">本作</p><p class="big">同じ問いを、<strong>検証器の出力</strong>に向ける</p></div>
+</div>
+
+<p class="takeaway">答えごとに、頼る前提を並べる。</p>
+
+Note:
+逆数学の見方を借ります。ある定理に、最低限どの公理が要るか。同じ問いを、検証器の出力に向けます。
+
+---
+
+<p class="section-tag">仕組み</p>
+
+## 機械が言い切る結論ほど、多くの前提に頼る
+
+| 判定 | 頼る前提 |
+|---|---|
+| 満たす | ハッシュの衝突耐性、発行元の表が正しい、ログが実際の処理と一致する |
+| 未参照 | ログが実際の処理と一致する |
+| 棄権 | ほぼなし（判定を人に返す） |
+| どれにも入らない | 規則そのものが正しい、読んだ内容を判断に正しく使った |
+
+<p class="source">設計上の整理で、機械で検査したものではない</p>
+
+<p class="takeaway">規則の正しさと、読んだ内容の使い方は、<strong>どの出力にも入らない</strong>。</p>
+
+Note:
+答えごとに、頼る前提です。機械が言い切る結論ほど、多くの前提に頼ります。
+規則の正しさと、読んだ内容の使い方は、どの出力にも入りません。ここが、人間が議論する所です。
+
+---
+
+<div class="chapter">
+<p class="no">第 6 章</p>
+<h1>デモ</h1>
+<p class="desc">ブラウザの中で、検証器を動かす</p>
+</div>
+
+Note:
+第 6 章はデモです。ブラウザの中で、検証器を動かします。
+
+---
+
+<p class="section-tag">デモ</p>
+
+## ブラウザの中で、検証器を動かす
+
+<iframe class="demo screen-only" data-src="sandbox/index.html" title="Kakehashi のデモ：判断の前に、本物の版を読んだか"></iframe>
+<div class="print-only figure shot"><img style="height:440px" src="img/shot-good.png" alt="デモの画面。左で状況を変えると、右の判定と頼る前提が変わる"><p class="caption">PDF では画面の写真。動くデモ：<a href="https://sururu-k.github.io/zenjyocon-2026/kaisetsu/sandbox/">https://sururu-k.github.io/zenjyocon-2026/kaisetsu/sandbox/</a></p></div>
+
+Note:
+左で状況を変えると、右の判定が変わります。ブラウザで計算した root は、公開 root と一致します。禁忌の本文を書き換えると棄権、古い版を選ぶと棄権、相互作用を読まないと未参照、処方のあとに読んでも未参照になります。
+単独で開くときは sandbox/index.html です。
+
+---
+
+<p class="section-tag">デモ</p>
+
+## 画面：読んでから処方したので「満たす」
+
+<div class="figure shot">
+<img src="img/shot-good.png" alt="満たすと判定された画面。答えの横に、その答えが頼る前提が並ぶ">
+<p class="caption">答えの横に、その答えが頼る前提が並ぶ</p>
+</div>
+
+Note:
+満たすと判定された画面です。答えの横に、その答えが頼る前提が並びます。
+
+---
+
+<p class="section-tag">デモ</p>
+
+## 画面：古い版の表を見たので「棄権」
+
+<div class="figure shot">
+<img src="img/shot-stale.png" alt="古い版を見たので棄権と判定された画面">
+<p class="caption">古い版の root は、公開されている root と一致しない</p>
+</div>
+
+Note:
+古い版を見たので、棄権と判定された画面です。
+
+---
+
+<p class="section-tag">デモ</p>
+
+## スイッチ盤：信頼の置き場所を、場面ごとに人が選ぶ
+
+<div class="grid lt" style="align-items:center">
+<div class="figure shot" style="margin:0"><img src="img/shot-switch.png" alt="場面ごとに、権威に任せる・機械が確かめる・人が引き受けるを切り替える画面" style="height:500px"></div>
+<div>
+<p><span class="pill gray">権威に任せる</span></p>
+<p><span class="pill">機械が確かめる</span></p>
+<p><span class="pill purple">人が引き受ける</span></p>
+<p class="takeaway"><strong>場面ごとに、人が選ぶ</strong>。</p>
+<p class="small muted">Sumi の 5 場面を、一つの検証器とこのスイッチ盤にまとめた（第 7 章）。</p>
+</div>
+</div>
+
+Note:
+スイッチ盤です。権威に任せる、機械が確かめる、人が引き受ける。場面ごとに、人が選びます。
+Sumi の 5 場面を、一つの検証器とこのスイッチ盤にまとめました。それぞれの場面は第 7 章で見ます。
+
+---
+
+<div class="chapter">
+<p class="no">第 7 章</p>
+<h1>Sumi の 5 場面から</h1>
+<p class="desc">前の作品で作ったものが、SWITCHA-Kakehashi のどこにつながったか</p>
+</div>
+
+Note:
+第 7 章では、前の作品 Sumi の 5 場面それぞれについて、Sumi で作ったものと、SWITCHA-Kakehashi でどうつながったかを並べます。
+
+---
+
+<p class="section-tag">Sumi の 5 場面から</p>
+
+## 場面ごとの別々の試作を、一つの検証器とスイッチ盤に
+
+<div class="flow two">
+<div class="panel"><p class="label">Sumi</p><p class="big">場面ごとに別々の試作</p><p class="small">暗号で「確かめられるか」の合否を示した</p></div>
+<div class="arrow">→</div>
+<div class="panel blue"><p class="label">SWITCHA-Kakehashi</p><p class="big">一つの検証器と一つのスイッチ盤</p><p class="small">三値と、頼る前提と、誰が引き受けたか</p></div>
+</div>
+
+<table class="compact">
+<tr><th>Sumi の場面</th><th>Sumi の試作</th><th>SWITCHA-Kakehashi でのつながり</th></tr>
+<tr><td>学校</td><td>文書の証明・Write・Gate・Prove</td><td>校内案内 + Kakehashi</td></tr>
+<tr><td>AI エージェント</td><td>Sumi Agent Runtime</td><td>Codex の境目の観測</td></tr>
+<tr><td>医療</td><td>選択的開示</td><td>架空の薬</td></tr>
+<tr><td>企業・社会</td><td>秘匿の共同購入</td><td>分散 IdP・JPYC-bokin・店の例</td></tr>
+<tr><td>AI への境界</td><td>Sumi Boundary</td><td>pentect</td></tr>
+</table>
+
+Note:
+Sumi は場面ごとに別々の試作で、暗号で確かめられるかの合否を示しました。SWITCHA-Kakehashi は、それを一つの検証器と一つのスイッチ盤にまとめ、三値と、頼る前提と、誰が引き受けたかを出します。
+5 場面の対応は、この表のとおりです。次から一つずつ見ます。
+
+---
+
+<p class="section-tag">Sumi の 5 場面から</p>
+
+## 学校：文書の証明から、校内案内へ
+
+<div class="grid">
+<div class="panel">
+<p class="label">Sumi で作ったもの：文書の証明・Write・Gate・Prove</p>
+<ul>
+<li><strong>仕組み</strong>：ブラウザの中で証明を作る（Noir）。数を隠したまま合計を示す（Pedersen + Schnorr）</li>
+<li><strong>確かめられること</strong>：原文を見せずに、指定した語がないこと（最小実験）。承認したあとに変えると失効する</li>
+<li><strong>前提</strong>：実用のアプリではなく、仮説を確かめるための試作</li>
+</ul>
+</div>
+<div class="panel blue">
+<p class="label">SWITCHA-Kakehashi：スイッチ盤の「学校」</p>
+<p class="small"><strong>AI の校内の道案内は、最新の通行止めと段差を読んでから案内したか</strong></p>
+<ul>
+<li>事務室が節を公開し、Kakehashi が案内のログを検証する</li>
+<li>12 月版を読んでから案内 → 満たす ／ 段差を読まずに案内 → 未参照 ／ 工事の前の 11 月版で案内 → 棄権</li>
+<li><strong>頼っているもの</strong>：ハッシュの衝突耐性、事務室の表の中身が正しい、ログに抜けがない</li>
+</ul>
+</div>
+</div>
+
+<p class="source">校内案内の地図データで試した</p>
+
+Note:
+学校の場面です。Sumi では、文書の証明、Write、Gate、Prove を作りました。原文を見せずに指定した語がないことを示す最小実験と、承認したあとに変えると失効する仕組みです。実用のアプリではなく、仮説を確かめるための試作でした。
+SWITCHA-Kakehashi では、AI の校内の道案内が、最新の通行止めと段差を読んでから案内したかを確かめます。事務室が節を公開し、Kakehashi が案内のログを検証します。校内案内の地図データで試しました。
+
+---
+
+<p class="section-tag">Sumi の 5 場面から</p>
+
+## AI エージェント：Agent Runtime から、Codex の境目の観測へ
+
+<div class="grid">
+<div class="panel">
+<p class="label">Sumi で作ったもの：Sumi Agent Runtime</p>
+<ul>
+<li><strong>仕組み</strong>：署名つきの決まり、1 か所の関門、期間の支出上限、書き換えると分かる記録（ハッシュ連鎖のログ）</li>
+<li><strong>確かめられること</strong>：並行して動かしても上限を超えない制御、内容に縛った承認</li>
+<li><strong>前提</strong>：状態はメモリの上。JS の実行系全体は検証していない</li>
+</ul>
+</div>
+<div class="panel blue">
+<p class="label">SWITCHA-Kakehashi：スイッチ盤の「AI エージェント」</p>
+<p class="small"><strong>AI は、決める前に、決められた資料の節を読んだか</strong></p>
+<ul>
+<li>本物の Codex を手元の偽のモデルにつなぎ、提供元との境目で「読んだ」「決めた」を観測して検証する</li>
+<li><strong>頼っているもの</strong>：ハッシュの衝突耐性、ログに抜けがない</li>
+</ul>
+</div>
+</div>
+
+<p class="takeaway">署名つきポリシーとハッシュ連鎖のログは、そのまま <strong>「読んだ」「決めた」の記録</strong> につながった。</p>
+
+Note:
+AI エージェントの場面です。Sumi では Agent Runtime を作りました。署名つきポリシー、単一のゲート、期間の支出上限、ハッシュ連鎖の監査ログです。状態はメモリの上で、JS の実行系全体は検証していません。
+SWITCHA-Kakehashi では、AI が決める前に、決められた資料の節を読んだかを確かめます。本物の Codex を手元の偽のモデルにつなぎ、提供元との境目で「読んだ」「決めた」を観測して検証します。
+
+---
+
+<p class="section-tag">Sumi の 5 場面から</p>
+
+## 医療：選択的開示から、架空の薬へ
+
+<div class="grid">
+<div class="panel">
+<p class="label">Sumi で作ったもの：選択的開示</p>
+<ul>
+<li><strong>仕組み</strong>：項目ごとに指紋を作り、病院が署名する（SD-JWT 風）。緊急時は n 人中 k 人で開ける</li>
+<li><strong>確かめられること</strong>：病院が署名した検査結果から、患者が選んだ項目だけを見せる。同意を取り消せる</li>
+<li><strong>前提</strong>：述語は発行者が判定済み（ZK の範囲証明ではない）</li>
+</ul>
+</div>
+<div class="panel blue">
+<p class="label">SWITCHA-Kakehashi：スイッチ盤の「医療」</p>
+<p class="small"><strong>処方の下書きを作る前に、薬の禁忌と相互作用を読んだか</strong></p>
+<ul>
+<li>添付文書の節を発行元が公開し、Kakehashi が処方のログを検証する。中身を隠して渡すなら zkVM・Groth16</li>
+<li>第 5・6 章の架空の薬の例そのもの</li>
+<li><strong>頼っているもの</strong>：ハッシュの衝突耐性、発行元の表の中身が正しい、ログに抜けがない</li>
+</ul>
+</div>
+</div>
+
+Note:
+医療の場面です。Sumi では選択的開示を作りました。病院が署名した検査結果から、患者が選んだ項目だけを見せます。ただし述語は発行者が判定済みで、ゼロ知識の範囲証明ではありません。
+SWITCHA-Kakehashi では、処方の下書きを作る前に、薬の禁忌と相互作用を読んだかを確かめます。第 5 章と第 6 章で見た架空の薬の例そのものです。
+
+---
+
+<p class="section-tag">Sumi の 5 場面から</p>
+
+<h2 class="long">企業・社会：秘匿の共同購入から、分散 IdP・募金・店へ</h2>
+
+<div class="grid">
+<div class="panel">
+<p class="label">Sumi で作ったもの：秘匿の共同購入・共同配送</p>
+<ul>
+<li><strong>仕組み</strong>：数量を 3 つに分けて別々の集計担当に渡す（秘密分散）。数が決めた範囲に収まることも示す（範囲証明）</li>
+<li><strong>確かめられること</strong>：各社の数量を明かさず総数だけを復元。二重の提出を拒む、最低 3 社</li>
+<li><strong>前提</strong>：3 つの集計担当が結託しない</li>
+</ul>
+</div>
+<div class="panel blue">
+<p class="label">SWITCHA-Kakehashi：スイッチ盤の「企業・店」</p>
+<ul>
+<li><strong>店</strong>：集計の証明の結果を見てから発注したか、ロボットが商品ラベルのアレルギー表示を見てから選んだかを Kakehashi で確かめる</li>
+<li><strong>分散 IdP</strong>：前提の受け入れに委員会（3 人中 2 人）の FROST 署名。手元で試作</li>
+<li><strong>JPYC-bokin の規格</strong>：募金の運営者が前提を引き受ける。試作</li>
+<li class="small"><strong>頼っているもの</strong>：3 つの集計担当が結託しない、ロボットのログに抜けがない、商品ラベルが正しい</li>
+</ul>
+</div>
+</div>
+
+Note:
+企業・社会の場面です。Sumi では秘匿の共同購入を作りました。各社の数量を明かさず、総数だけを復元します。3 つの集計担当が結託しないことが前提です。
+SWITCHA-Kakehashi では、店の例として、集計の証明の結果を見てから発注したか、ロボットが商品ラベルのアレルギー表示を見てから選んだかを確かめます。分散 IdP では、前提の受け入れに委員会 3 人中 2 人の署名を付けます。JPYC-bokin の規格では、募金の運営者が前提を引き受けます。
+
+---
+
+<p class="section-tag">Sumi の 5 場面から</p>
+
+## AI への境界：Sumi Boundary から、pentect へ
+
+<div class="grid">
+<div class="panel">
+<p class="label">Sumi で作ったもの：Sumi Boundary</p>
+<ul>
+<li><strong>仕組み</strong>：手元（127.0.0.1）のプロキシで、秘密の値をハンドルに置き換える</li>
+<li><strong>確かめられること</strong>：AI へ送る前に、秘密の値を推測できないハンドルに置き換え、手元でツールを動かすときだけ戻す</li>
+<li><strong>前提</strong>：考え方は既存の製品 pentect を参考にした（コードは流用していない）</li>
+</ul>
+</div>
+<div class="panel blue">
+<p class="label">SWITCHA-Kakehashi：スイッチ盤の「AI への境界」</p>
+<p class="small"><strong>AI に送る前に、秘密を外したか。何を読んで何を決めたかの記録に抜けはないか</strong></p>
+<ul>
+<li>pentect のプラグインが、提供元へ送るリクエストを手元の記録係へ送り、Kakehashi が「読んだ」「決めた」を検証する</li>
+<li>記録係から検証までは動く。<strong>プラグインを実際の pentect に入れて動かしてはいない</strong></li>
+<li><strong>頼っているもの</strong>：pentect の実装が正しい</li>
+</ul>
+</div>
+</div>
+
+Note:
+AI への境界の場面です。Sumi では Boundary を作りました。AI へ送る前に、秘密の値を推測できないハンドルに置き換え、手元でツールを動かすときだけ元に戻します。考え方は既存の製品 pentect を参考にしました。コードは流用していません。
+SWITCHA-Kakehashi では、pentect のプラグインが、提供元へ送るリクエストを手元の記録係へ送り、Kakehashi が読んだ・決めたを検証します。記録係から検証までは動きますが、プラグインを実際の pentect に入れて動かしてはいません。
+
+---
+
+<p class="section-tag">Sumi の 5 場面から</p>
+
+## どこで「読んだ」と「決めた」を記録するか
+
+| つなぎ先 | 前提を引き受ける人 | 状態 |
+|---|---|---|
+| Codex（提供元の境目） | 境目を運用する人 | 試作。偽のモデルにつなぐ |
+| pentect のプラグイン | pentect の利用者 | 試作 |
+| 校内案内 | 事務室（表の発行元） | 試作。架空の工事で経路が 7 地点から 16 地点に |
+| 分散 IdP | 委員会（3 人中 2 人） | 試作。FROST を手元で |
+| JPYC-bokin の規格 | 募金の運営者 | 試作 |
+
+<p class="takeaway">つなぎ先を替えても、<strong>検証器と三値は変わらない</strong>。替わるのは、前提を <strong>誰が引き受けるか</strong> だけ。</p>
+
+Note:
+つなぎ先を替えても、検証器と三値は変わりません。替わるのは、前提を誰が引き受けるかだけです。
+
+---
+
+<p class="section-tag">Sumi の 5 場面から</p>
+
+## Codex につなぐデモと、その弱い所
+
+<div class="grid">
+<div class="panel blue">
+<p class="label">デモ</p>
+<ul>
+<li>本物の Codex を、台本どおりに動く <strong>手元の偽のモデル</strong> につないだ</li>
+<li>セキュリティ方針の節を読んでから認証のコードを変えると <strong>満たす</strong></li>
+<li>読まずに変えると <strong>未参照</strong></li>
+</ul>
+</div>
+<div class="panel purple">
+<p class="label">弱い所</p>
+<ul>
+<li>本文の丸ごと照合なので、要約して読んだ場合は拾えない</li>
+<li>判断は正規表現で拾うので、拾い漏れがある</li>
+<li>読んだ内容を正しく使ったかは、示さない</li>
+</ul>
+</div>
+</div>
+
+<p class="source">観測を隔離して強制する考え方は Sistla ほか「Tether」（arXiv:2611.25599）を借りた</p>
+
+Note:
+Codex につなぐデモです。本物の Codex を、台本どおりに動く手元の偽のモデルにつなぎました。セキュリティ方針の節を読んでから認証のコードを変えると満たす、読まずに変えると未参照です。
+弱い所もあります。本文の丸ごと照合なので、要約して読んだ場合は拾えません。判断は正規表現で拾うので、拾い漏れがあります。読んだ内容を正しく使ったかは、示しません。
+
+---
+
+<div class="chapter">
+<p class="no">第 8 章</p>
+<h1>三つの証明系で動かす</h1>
+<p class="desc">RISC Zero・Groth16・leanVM</p>
+</div>
+
+Note:
+第 8 章は、三つの証明系で動かした話です。
+
+---
+
+<p class="section-tag">三つの証明系</p>
+
+## RISC Zero（zkVM）：検証器そのものを、書き換えずに動かす
+
+<p class="small muted" style="margin-top:-12px">zkVM＝ふつうのプログラムの実行を、そのまま証明にする仕組み。salt＝推測されないよう混ぜる乱数</p>
+
+<div class="grid">
+<div class="panel purple">
+<p class="label">秘密</p>
+<p>表、ポリシー、ログ、証明する人が選ぶ 32 バイトの乱数（salt）</p>
+</div>
+<div class="panel blue">
+<p class="label">外に出す</p>
+<ul>
+<li>表の root と、ポリシーの指紋</li>
+<li>ログのコミットメント SHA256(salt ‖ ログ)</li>
+<li>判断の件数と、三つの判定それぞれの件数</li>
+</ul>
+</div>
+</div>
+
+Note:
+RISC Zero は zkVM です。検証器そのものを、書き換えずに動かします。秘密の入力は、表、ポリシー、ログ、そして証明する人が選ぶ 32 バイトの乱数、salt です。外に出すのは、表の root とポリシーの指紋、ログのコミットメント、判断の件数と三つの判定それぞれの件数です。
+
+---
+
+<p class="section-tag">三つの証明系</p>
+
+## なぜ salt を入れたか
+
+<div class="flow two">
+<div class="panel"><p class="label">最初</p><p class="big">ログの SHA-256 をそのまま出していた</p></div>
+<div class="arrow">→</div>
+<div class="panel purple"><p class="label">問題</p><p class="big">ログの候補が少なければ、<strong>総当たりで当てられる</strong></p></div>
+</div>
+
+<p class="takeaway">いまは salt を混ぜ、ログを見せてよい相手にだけ、ログと salt を渡して開ける。</p>
+
+Note:
+なぜ salt を入れたか。ログの候補が少なければ、総当たりで当てられるからです。
+最初は、ログの SHA-256 をそのまま出していました。いまは salt を混ぜ、ログを見せてよい相手にだけ、ログと salt を渡して開けます。
+
+---
+
+<p class="section-tag">三つの証明系</p>
+
+## Groth16：どの節かを隠して、所属を示す回路
+
+| 健全性のための手当て | なぜ |
+|---|---|
+| 葉と兄弟のビットを 0 か 1 に縛る | b(b − 1) = 0 を忘れる型の制約漏れを防ぐ |
+| 左右の向きを、秘密の位置から回路の中で決める | 内部のノードを葉と偽れない |
+| 公開入力に「文脈」を足す | 同じ証明を別の場面で使い回せない |
+| root を 1 ビット変えると落ちることを確かめた | 最低限の確認 |
+
+<p class="source">Groth16＝証明が小さく、検証が安い方式。Circom + snarkjs で作った</p>
+
+Note:
+Groth16 は、Circom と snarkjs で作りました。どの節かを隠して、所属を示す回路です。健全性のために、この四つを手当てしました。
+
+---
+
+<p class="section-tag">三つの証明系</p>
+
+## 制約の数で、二乗の制約が消えていないことを確かめた
+
+<div class="lean-editor">
+<div class="filebar"><span>snark/</span><span class="origin">端末</span></div>
+<div class="lean-code console">
+<div>snarkjs r1cs info membership.r1cs</div>
+<div class="out">...</div>
+<div class="out hl"># of Constraints: 241366</div>
+</div>
+</div>
+
+<div class="flow two">
+<div class="panel"><span class="number">241,365</span>文脈を足す前</div>
+<div class="arrow">→</div>
+<div class="panel blue"><span class="number">241,366</span>文脈を足したあと</div>
+</div>
+
+Note:
+文脈を足して、制約の数は 241,365 から 241,366 になりました。二乗の制約が消えていないことを確かめました。
+
+---
+
+<p class="section-tag">三つの証明系</p>
+
+## Groth16 の証明は、作り直せる（malleability）
+
+<div class="grid">
+<div class="panel"><p class="label">試したこと</p><p>A と B の符号を反転しても、<br><strong>同じ公開値で通る</strong></p><p class="small muted"><code>test_negated_proof_still_verifies</code></p></div>
+<div class="panel purple"><p class="label">だから</p><p class="big">証明のバイト列を、一意な ID に使ってはいけない</p></div>
+</div>
+
+<p class="takeaway purple">証明のバイト列を、<strong>一意な ID に使ってはいけない</strong>。</p>
+
+Note:
+Groth16 の性質です。証明は作り直せます。malleability と呼びます。A と B の符号を反転しても、同じ公開値で通ります。だから、証明のバイト列を一意な ID に使ってはいけません。
+
+---
+
+<p class="section-tag">三つの証明系</p>
+
+## セットアップは 1 人分
+
+<p class="small muted" style="margin-top:-12px">セットアップ＝最初に一度、秘密の数を作って捨てる準備。Groth16 に要る</p>
+
+<div class="grid tl">
+<div>
+<p>その秘密を知る者は、<strong>偽の証明を作れる</strong>。</p>
+<p>3 人分の手順は模擬した。でも、<strong>同じ機械・同じ人なので、信頼は 1 人分</strong>。</p>
+</div>
+<div class="panel purple"><p class="big-number purple">1<span class="unit">人分</span></p></div>
+</div>
+
+> 信頼は消えず、「n 人のうち 1 人は誠実に捨てた」という人間の前提に移る
+
+<p class="source">Nikolaenko ほか「Powers-of-Tau to the People」（ACNS 2024）の考え方の要約</p>
+
+Note:
+セットアップは 1 人分です。その秘密を知る者は、偽の証明を作れます。3 人分の手順は模擬しましたが、同じ機械・同じ人なので、信頼は 1 人分です。信頼は消えず、「n 人のうち 1 人は誠実に捨てた」という人間の前提に移ります。
+
+---
+
+<p class="section-tag">三つの証明系</p>
+
+## 測った数値：生成は重く、検証は軽い
+
+| | 証明の生成 | 検証 | 大きさ |
+|---|---|---|---|
+| zkVM（RISC Zero、CPU） | 約 3.5 分 | 0.013 秒 | 584 KB |
+| Groth16 | 7〜8 秒 | 202,420 gas | 805 バイト |
+| leanVM | 0.1 秒 | 0.007 秒 | 188 KB |
+
+<p class="source">gas＝Ethereum での計算の手数料の単位。Apple Silicon 8 コア・メモリ 8GB。三つは証明している計算が違うので、単純には比べられない</p>
+
+<p class="takeaway purple">zkVM の証明を Groth16 に包み直す処理は、<strong>メモリ 8GB では足りずに止まった</strong>。</p>
+
+Note:
+測った数値です。生成は重く、検証は軽い。三つは証明している計算が違うので、単純には比べられません。
+zkVM の証明を Groth16 に包み直す処理は、メモリ 8GB では足りずに止まりました。
+
+---
+
+<div class="chapter">
+<p class="no">第 9 章</p>
+<h1>Lean：研究活動の続きとして</h1>
+<p class="desc">Lean で検査したのは、芯の定理（健全性と完全性）だけ</p>
+</div>
+
+Note:
+第 9 章は Lean です。Lean で検査したのは、芯の定理、健全性と完全性だけです。
+
+---
+
+<p class="section-tag">Lean</p>
+
+## 形式検証は、この作品のために始めたものではない
+
+<div class="grid">
+<div class="panel blue"><p class="label">Lean4まるみえ</p><p>Lean の宣言・依存グラフ・公理を、ブラウザで見えるようにする</p></div>
+<div class="panel blue"><p class="label">Lean4SemanticBench</p><p>定理に「無条件で閉じる」「条件付き」の札を付ける</p></div>
+</div>
+
+<p class="takeaway">札を付けて前提を見せる考え方を、そのまま <strong>検証器の出力</strong> に持ち込んだ。</p>
+
+Note:
+形式検証は、この作品のために始めたものではありません。これまでの研究活動として、Lean4まるみえと Lean4SemanticBench を作ってきました。札を付けて前提を見せる考え方を、そのまま検証器の出力に持ち込みました。
+
+---
+
+<p class="section-tag">Lean</p>
+
+## Rust を先に作り、証明できた核を Lean に移す
+
+<div class="lean-editor">
+<div class="filebar"><span>kakehashi/lean/Kakehashi.lean</span><span class="origin">抜粋</span></div>
+<div class="lean-code">
+<div><span class="kw">def</span> satisfied (pre : List Event) (req : List String) : Bool :=</div>
+<div>  req.all (valid pre)</div>
+<div> </div>
+<div><span class="cm">-- 健全性：満たすと出たなら、求められた各節に、判断より前の本物の参照がある</span></div>
+<div class="hl"><span class="thm">theorem</span> satisfied_sound (pre : List Event) (req : List String)</div>
+<div>    (h : satisfied pre req = true) :</div>
+<div>    ∀ r ∈ req, ∃ e ∈ pre, e = Event.ref r true</div>
+<div> </div>
+<div><span class="cm">-- 完全性：その逆も成り立つ</span></div>
+<div class="hl"><span class="thm">theorem</span> satisfied_complete ...</div>
+</div>
+</div>
+
+<p class="source">Lean 4.36.0。sorry（証明を後回しにする印）なし。頼る公理は標準の三つ（propext・Classical.choice・Quot.sound）。構成は Nyx Foundation の Verity（公開リポジトリ）にならった</p>
+
+Note:
+Rust を先に作り、証明できた核を Lean に移しました。Nyx Foundation の Verity、公開リポジトリの構成にならっています。
+証明した定理は、健全性と完全性です。Lean 4.36.0 で、sorry はなく、頼る公理は標準の三つです。
+
+---
+
+<p class="section-tag">Lean</p>
+
+## Lean が保証するのは、抽象化したモデルの中まで
+
+<div class="panel purple">
+<p class="label">保証しないこと</p>
+<ul>
+<li>Rust の実装そのもの（ランダムなログ 20000 本で一致を確かめた。<strong>テストで、証明ではない</strong>）</li>
+<li><code>ok</code> が所属を正しく表すこと（SHA-256 の衝突耐性に残る）</li>
+<li>規則が正しいこと</li>
+</ul>
+</div>
+
+> 「Lean で検査済み」は、安全の証明ではなく、どの性質を、どこまで検査したかを示す言葉として使う
+
+<p class="source">村上の考え（思想.md 柱 10「意味の幻覚」）</p>
+
+Note:
+Lean が保証するのは、抽象化したモデルの中までです。Rust の実装そのもの、ok が所属を正しく表すこと、規則が正しいことは保証しません。
+「Lean で検査済み」は、安全の証明ではなく、どの性質を、どこまで検査したかを示す言葉として使います。
+
+---
+
+<p class="section-tag">Lean</p>
+
+## Lean4まるみえで、定理と依存を見る
+
+<div class="figure shot">
+<img src="img/marumie-satisfied_sound.png" alt="健全性の定理を中心にした依存グラフの画面">
+<p class="caption">宣言 256 件・依存グラフ・公理</p>
+</div>
+
+Note:
+Lean4まるみえで、健全性の定理を中心に、依存グラフと公理を見た画面です。
+
+---
+
+<div class="chapter">
+<p class="no">第 10 章</p>
+<h1>四つの観点での点検</h1>
+<p class="desc">性能・セキュリティ・プライバシー・法律</p>
+</div>
+
+Note:
+第 10 章は、四つの観点での点検です。
+
+---
+
+<p class="section-tag">点検</p>
+
+## 健全性とゼロ知識性は、別々に壊れうる
+
+<div class="grid">
+<div class="panel">
+<p class="label">健全性で残っている所</p>
+<ul>
+<li>Groth16 のセットアップが 1 人分</li>
+<li>回路の監査を受けていない</li>
+<li>文脈は「どの場面か」を縛るが、「誰が」は縛らない</li>
+<li>nonce（一度だけ使う番号）を使用済みにするコントラクトは書いていない</li>
+</ul>
+</div>
+<div class="panel">
+<p class="label">ゼロ知識性で残っている所</p>
+<ul>
+<li>Groth16 は、ゼロ知識の証明系</li>
+<li>leanVM は、ゼロ知識ではない（確かめた）</li>
+<li>RISC Zero の証明が入力について何を漏らすかは、自分では確かめていない</li>
+</ul>
+</div>
+</div>
+
+Note:
+健全性とゼロ知識性は、別々に壊れえます。それぞれ、残っている所を並べました。
+
+---
+
+<p class="section-tag">点検</p>
+
+## だから、堅牢とは言わない
+
+> 現実世界の電磁波などのサイドチャネル攻撃を試せていない以上、どんなに頑張っても堅牢性は示せない
+
+<p class="source">村上の考え（要旨）</p>
+
+<p class="takeaway purple">だから、<strong>堅牢とは言わない</strong>。</p>
+
+Note:
+現実世界のサイドチャネル攻撃を試せていない以上、堅牢性は示せません。だから、堅牢とは言いません。
+
+---
+
+<p class="section-tag">点検</p>
+
+## プライバシー：メタデータからも漏れる
+
+<ul>
+<li>どの節かを隠しても、隠せるのは「表の中のどれか」まで。<strong>9 節なら 9 分の 1</strong></li>
+<li>root から、どの発行元のどの版かは分かる</li>
+<li>いつ、何回証明を出したかも、使い方を語る</li>
+</ul>
+
+<p class="source">暗号の保証と実際のプライバシーは別（Tornado Cash の測定：Wang ほか、WWW 2023）</p>
+
+Note:
+プライバシーです。メタデータからも漏れます。どの節かを隠しても、隠せるのは表の中のどれかまでで、9 節なら 9 分の 1 です。root から、どの発行元のどの版かは分かります。いつ、何回証明を出したかも、使い方を語ります。
+
+---
+
+<p class="section-tag">点検</p>
+
+## 性能と法律
+
+<div class="grid">
+<div class="panel"><p class="label">性能</p><p>ログが長いときの伸び方、continuations や recursion の効き目は、<strong>まだ測っていない</strong></p></div>
+<div class="panel"><p class="label">法律</p><p>患者の情報は要配慮個人情報に当たりうる。暗号化したまま渡しても、第三者提供と評価されうる</p></div>
+</div>
+
+<p class="source">専門家の確認は、まだ受けていない</p>
+
+<p class="takeaway purple">「暗号を使ったから問題ない」とは <strong>書かない</strong>。</p>
+
+Note:
+性能と法律です。専門家の確認は、まだ受けていません。「暗号を使ったから問題ない」とは書きません。
+
+---
+
+<div class="chapter">
+<p class="no">第 11 章</p>
+<h1>前提の台帳と SWITCHA</h1>
+<p class="desc">機械が閉じられない前提に、名前を付けて並べる</p>
+</div>
+
+Note:
+第 11 章は、前提の台帳と SWITCHA です。
+
+---
+
+<p class="section-tag">台帳と SWITCHA</p>
+
+## 機械が閉じられない前提に、名前を付けて並べる
+
+| 前提 | 中身 |
+|---|---|
+| `rule-is-right` | ポリシーの規則そのものが正しい |
+| `use-is-right` | 読んだ内容を、判断に正しく使った |
+| `table-is-right` | 発行元の表の中身が正しい |
+| `log-is-complete` | ログが実際の処理と一致していて、抜けがない |
+| `hash-is-collision-resistant` | SHA-256 は衝突を見つけられない |
+
+Note:
+機械が閉じられない前提に、名前を付けて並べました。五つの前提です。
+
+---
+
+<p class="section-tag">台帳と SWITCHA</p>
+
+## 誰が受け入れたかを、台帳に残す
+
+<div class="flow two">
+<div class="panel"><p class="label">台帳</p><p class="big">前提の受け入れ</p><p class="small">検査器の版と既知の欠陥も並べる</p></div>
+<div class="arrow">→</div>
+<div class="panel blue"><p class="label">FROST</p><p class="big">委員会の署名（3 人中 2 人）</p><p class="small">3 人中 2 人がそろえば署名できる方式。Komlo・Goldberg（SAC 2020）</p></div>
+</div>
+
+<p class="source">trust manifest の考え方：Philipp「Zero-Trust Formal Methods」</p>
+
+<p class="takeaway">「誰が引き受けたか」が、<strong>一人の自己申告でなくなる</strong>。</p>
+
+Note:
+誰が受け入れたかを、台帳に残します。受け入れには、委員会の署名を付けます。FROST、3 人中 2 人です。
+署名は普通の Ed25519 署名なので、確かめる側は委員の誰も知らなくてよい。ただし、分散 IdP の実際のノードには署名させていません。同じ方式を手元で動かしただけです。
+
+---
+
+<p class="section-tag">台帳と SWITCHA</p>
+
+## Szabo の「置き換える」は、方向としては正しい
+
+<div class="grid">
+<div class="panel"><p class="label">悪かったのは</p><p class="big">置き換えが、自動で起きるように聞こえること</p></div>
+<div class="panel blue"><p class="label">本作では</p><p class="big">スイッチするかどうかは、人間が議論して決める</p></div>
+</div>
+
+<p class="takeaway">スイッチするかどうかは、<strong>人間が議論して決める</strong>。</p>
+
+Note:
+Szabo の「置き換える」は、方向としては正しい。悪かったのは、置き換えが自動で起きるように聞こえることです。スイッチするかどうかは、人間が議論して決めます。
+
+---
+
+<p class="section-tag">台帳と SWITCHA</p>
+
+## 三つの置き場所
+
+| 置き場所 | 向く所 |
+|---|---|
+| **権威に任せる** | 速く、簡単で、大勢が使える。範囲が見えているなら、それでいい |
+| **機械が確かめる** | 型に書ける所（事実、計算）。証明が閉じる所 |
+| **人が引き受ける** | 規則と価値。誰が引き受けたかを残す |
+
+<p class="takeaway">機械と AI は <strong>支援</strong> であって、判定を下す主体にはならない。</p>
+
+Note:
+三つの置き場所です。機械と AI は支援であって、判定を下す主体にはなりません。
+
+---
+
+<p class="section-tag">台帳と SWITCHA</p>
+
+<p class="summary" style="margin-top:120px;font-size:96px;text-align:center">SWITCHA</p>
+
+<p class="message center">権威に任せる ／ 機械が確かめる ／ 人が引き受ける<br><strong>場面ごとに、人が選ぶ</strong></p>
+
+Note:
+これが SWITCHA です。権威に任せる、機械が確かめる、人が引き受ける。場面ごとに、人が選びます。
+
+---
+
+<div class="chapter">
+<p class="no">第 12 章</p>
+<h1>先行研究から、低いレイヤへ</h1>
+<p class="desc">どの研究の思考モデルを借り、何を作ったか</p>
+</div>
+
+Note:
+第 12 章では、どの研究の思考モデルを借り、何を作ったかを並べます。
+
+---
+
+<p class="section-tag">先行研究</p>
+
+## 理想のモデル → 作ったもの（1）
+
+<table class="compact">
+<tr><th>出典</th><th>借りた考え方</th><th>作ったもの</th></tr>
+<tr><td>Szabo (1997)</td><td>第三者を仮想の計算機に。仕様と入力に書かれたことしかできない</td><td>機械が保証しないことの一覧</td></tr>
+<tr><td>gubsheep (2024)、Glibert (Devcon 7)</td><td>プログラムできる暗号。署名済みデータから必要な所だけ</td><td>暗号の部品としての Kakehashi（構想）</td></tr>
+<tr><td>GMR (1985)、Fiat・Shamir (1986)、Merkle (1987)、Groth (2016)</td><td>証明・ゼロ知識性・署名は別</td><td>Merkle の所属の証明、0/1 に縛った回路</td></tr>
+</table>
+
+Note:
+理想のモデルから、作ったものへ。その 1 です。
+
+---
+
+<p class="section-tag">先行研究</p>
+
+## 理想のモデル → 作ったもの（2）
+
+<table class="compact">
+<tr><th>出典</th><th>借りた考え方</th><th>作ったもの</th></tr>
+<tr><td>Kekatos ほか（arXiv:2611.32868）</td><td>モニタは棄権できなければならない</td><td>三値</td></tr>
+<tr><td>Philipp（arXiv:2611.28704）</td><td>検証済みの検査器が受け入れた答えだけ</td><td>頼る前提と、検査器の台帳</td></tr>
+<tr><td>Acar・Goldweber（2611.31571）、Clark・Katz（2611.33078）</td><td>十分条件は強制、必要条件は依存。残りがある</td><td>機械が言える所と、人が決める所を分ける</td></tr>
+</table>
+
+Note:
+その 2 です。
+
+---
+
+<p class="section-tag">先行研究</p>
+
+## 理想のモデル → 作ったもの（3）
+
+<table class="compact">
+<tr><th>出典</th><th>借りた考え方</th><th>作ったもの</th></tr>
+<tr><td>Sistla ほか「Tether」（2611.25599）</td><td>隔離して観測し、ポリシーを強制</td><td>AI との境目の観測（Codex、pentect）</td></tr>
+<tr><td>Nyx Foundation：Verity、記事（2026-12-07）</td><td>Rust で先に動かし、核を Lean に。残る TCB（信じるしかない部分）</td><td>Rust の検証器 ＋ Lean の芯 ＋ zkVM</td></tr>
+<tr><td>RFC 6962、C2PA、JPYC-bokin</td><td>追記専用のログ。撤回できる信頼</td><td>root の記録、三値の表示、募金の記録</td></tr>
+<tr><td>今村「Attestable Audit」（2610.04480）</td><td>参照値を出す開発者も信じない</td><td>偽造・古い版は「棄権」</td></tr>
+</table>
+
+<p class="takeaway">どれも部品として使い、<strong>組み合わせ方と問いは自分のもの</strong>。</p>
+
+Note:
+その 3 です。どれも部品として使い、組み合わせ方と問いは自分のものです。
+
+---
+
+<div class="chapter">
+<p class="no">第 13 章</p>
+<h1>結論：何も分からなくなった</h1>
+<p class="desc">確かめる道具を、誰が確かめるのか</p>
+</div>
+
+Note:
+第 13 章は結論です。確かめる道具を、誰が確かめるのか。
+
+---
+
+<p class="section-tag">結論</p>
+
+## 確かめる道具を、誰が確かめるのか
+
+<div class="chain"><span class="node">法</span><span class="to">→</span><span class="node">コード</span><span class="to">→</span><span class="node">証明</span><span class="to">→</span><span class="node">カーネル</span><span class="to">→</span><span class="node">その実装</span><span class="to">→</span><span class="node">…</span></div>
+
+<div class="grid">
+<div class="panel"><p>どの層にも、その層の中では<br><strong>確かめられないものが残る</strong></p></div>
+<div class="panel"><p>外へ移しても、信頼の置き場所が<br><strong>一段外へ移るだけ</strong></p></div>
+</div>
+
+<p class="takeaway purple">上へ逃げても、<strong>きりがない</strong>。</p>
+
+Note:
+確かめる道具を、誰が確かめるのか。法、コード、証明、カーネル、その実装と、上へ逃げても、きりがありません。どの層にも、その層の中では確かめられないものが残ります。外へ移しても、信頼の置き場所が一段外へ移るだけです。
+
+---
+
+<p class="section-tag">結論</p>
+
+## ゲーデルの第二不完全性定理に似た構図
+
+<p class="summary">何を・何が・なぜ保証しているかを詰めたら、<br>何も分からなくなった</p>
+
+<p class="source">定理をそのまま当てはめたのではなく、たとえとして</p>
+
+Note:
+ゲーデルの第二不完全性定理に似た構図です。定理をそのまま当てはめたのではなく、たとえとしてです。
+実際、Lean のカーネルにも zkVM にも、健全性の欠陥は見つかってきました。
+何を・何が・なぜ保証しているかを詰めたら、何も分からなくなりました。
+
+---
+
+<p class="section-tag">結論</p>
+
+## それでも、得たものはある
+
+<ul>
+<li>使ったり中身を見たりしないと、空回りする。だから <strong>PoC を作った</strong></li>
+<li>Lean は、選んだ世界の中が正しいところまで。何も生まないのに通る定理もある</li>
+<li>うまくいっている仕組みが本当に優れているかは、後からしか分からない</li>
+</ul>
+
+<p class="takeaway">だから、<strong>どの層で止めたか</strong> を見せる。</p>
+
+Note:
+それでも、得たものはあります。だから、どの層で止めたかを見せます。
+
+---
+
+<p class="section-tag">結論</p>
+
+## 世界を絞ったから、閉じられた
+
+> 数学のワールドが間違っていても、世界との関わり方が間違っていなければ、取り出せる
+
+<p class="source">村上のメモ（Shamir の秘密分散について）</p>
+
+> 関わる世界を意図的に制限して、幸せにできる
+
+<p class="source">村上のメモ（有限体について）</p>
+
+Note:
+暗号は、整数全体ではなく有限体という小さな世界で計算することで、きれいな性質を得ます。Kakehashi も、「判断の前に、求められた節を、本物の版で読んだか」という小さな世界に問いを絞ったから、Lean で閉じられました。絞った外側は、隠さずに前提として台帳に置きます。
+
+---
+
+<p class="section-tag">結論</p>
+
+## LLM の出力も、作る人間も、自然現象として向き合う
+
+> 巣を作らないカラスはいない。都会のカラスは針金ハンガーで巣を作るが、それを不自然とは言わない
+
+<p class="source">思想.md 柱 19</p>
+
+<div class="grid">
+<div class="panel"><p>何を学習したかは、<strong>出力に透ける</strong></p></div>
+<div class="panel purple"><p>何を学習 <strong>しなかった</strong> かは、出力からは分からない</p></div>
+</div>
+
+Note:
+LLM の出力も、作る人間も、自然現象として向き合います。何を学習したかは、出力に透けます。何を学習しなかったかは、出力からは分かりません。
+それは、利用者それぞれが持つ自然とのずれから観測されます。利用者の数だけ観測点がある。だから観測の権威を一か所に集めません。
+
+---
+
+<p class="section-tag">結論</p>
+
+## この考えを、自分の作るものにも向ける
+
+<ul>
+<li>「Lean で検査している」は、新しい権威のラベルになりうる</li>
+<li>言えるのは、決めた性質について機械的に検査したところまで</li>
+<li>外部の監査は受けていない。現場での利用も、まだ確かめていない</li>
+</ul>
+
+<p class="takeaway">これは自分で自分に署名した主張なので、<strong>外側の人に確かめてほしい</strong>。</p>
+
+Note:
+この考えを、自分の作るものにも向けます。これは自分で自分に署名した主張なので、外側の人に確かめてほしいです。
+
+---
+
+<div class="chapter">
+<p class="no">第 14 章</p>
+<h1>これから</h1>
+<p class="desc">ここから先は未実装の構想</p>
+</div>
+
+Note:
+第 14 章はこれからです。ここから先は未実装の構想です。
+
+---
+
+<p class="section-tag">これから</p>
+
+## Universal Cryptographic Adapter
+
+<div class="figure">
+<img src="img/0xparc-universal_adapter.png" alt="IRS、HSBC、Ethereum の署名済みデータをアダプターでまとめ、一つの結果だけを出す図">
+<p class="caption">図：gubsheep "Programmable Cryptography (Part 1)"（0xPARC、2024）より</p>
+</div>
+
+Note:
+Universal Cryptographic Adapter の図です。署名済みのデータをアダプターでまとめ、一つの結果だけを出します。
+
+---
+
+<p class="section-tag">これから</p>
+
+## Kakehashi も、暗号の層の部品にする
+
+<p class="lead">データを「データの牢獄」から丸ごと出さずに、必要な所だけ取り出して確かめる</p>
+
+<p class="source" style="margin-top:0">Glibert（Devcon 7、2024）は、論理の VM（データを公理、プログラムを証明として扱う）でこれを広げた</p>
+
+> ルータや RJ45、光ファイバー単体では用途が限られるけど、統合された Computing stack の部品として見ると意味が変わる
+
+<p class="source">村上の考え</p>
+
+<p class="takeaway">Kakehashi も、<strong>暗号の層の部品</strong> にする。</p>
+
+Note:
+データを「データの牢獄」から丸ごと出さずに、必要な所だけ取り出して確かめる。Kakehashi も、暗号の層の部品にします。
+
+---
+
+<p class="section-tag">これから</p>
+
+## 多人数の場面：検証つき FHE
+
+> （多人数の場面は）ZK や MPC だけでは無理だからこそ、FHE で、重いけど証明するべき
+
+<p class="source">村上の考え（要旨）</p>
+
+<ul>
+<li><strong>FHE を選ぶ場面</strong>：計算式そのものに価値がある（ゲノム解析など）</li>
+<li><strong>検証つきにする理由</strong>：悪意あるサーバーは鍵を回復できる（Knabenhans ほか、WAHC 2024）</li>
+<li>お互いに相手を信じきらずに、得たいものを得る</li>
+</ul>
+
+Note:
+多人数の場面は、ZK や MPC だけでは無理だからこそ、FHE で、重いけど証明するべきだと考えています。
+
+---
+
+<p class="section-tag">これから</p>
+
+## 目指す社会
+
+<div class="grid">
+<div class="panel blue"><p class="label">確かめられる社会</p><p>札ではなく「どこまで、どう確かめたか」が示される</p></div>
+<div class="panel blue"><p class="label">盲信しない文化</p><p>疑ってよく、疑われても壊れない</p></div>
+<div class="panel blue"><p class="label">確かめる仕組みが、基盤に入っている</p><p>OS のような土台の機能として</p></div>
+<div class="panel blue"><p class="label">意味を独占させない</p><p>価値の決め方が見え、多くの人が参加できる</p></div>
+</div>
+
+<p class="source">目指す姿であり、いま実現していることではない</p>
+
+Note:
+目指す社会です。目指す姿であり、いま実現していることではありません。
+
+---
+
+<p class="section-tag">これから</p>
+
+## 次にやること
+
+<div class="steps">
+<div class="s"><span class="no">1</span><span>実際に困っている人（先生や事務の人）に会い、一つの場面に絞って確かめる</span></div>
+<div class="s"><span class="no">2</span><span>結論ごとに頼る前提を、検証器の出力そのものに載せる</span></div>
+<div class="s"><span class="no">3</span><span>Groth16 のセットアップを本当に別々の人で行い、回路の外部監査を受ける</span></div>
+<div class="s"><span class="no">4</span><span>nonce を使用済みにする検証コントラクトを書く</span></div>
+<div class="s"><span class="no">5</span><span>法令の確認を、専門家と行う</span></div>
+</div>
+
+Note:
+次にやることです。
+
+---
+
+<p class="section-tag">まとめ</p>
+
+<p class="summary" style="margin-top:110px">確かめた所と、確かめきれない所を、<br>分けて見せる</p>
+
+<div class="grid">
+<div class="panel blue"><p class="label">確かめた所</p><p>資料の所属と参照の順序（検証器）。芯の定理（Lean、検査した範囲だけ）</p></div>
+<div class="panel purple"><p class="label">確かめきれない所</p><p>規則の正しさ、読んだ内容の使い方、ログの完全性。外部の監査は受けていない</p></div>
+</div>
+
+Note:
+確かめた所と、確かめきれない所を、分けて見せる。これがこの作品です。
+
+---
+
+<div class="cover" style="padding-top:150px">
+<h1>ありがとうございました</h1>
+<p class="subtitle">参考文献：references.md ・ 記事版：article.md ・ デモ：sandbox/</p>
+<p class="authors"><strong>村上 大岳</strong> ・ sururu-k.github.io/zenjyocon-2026</p>
+</div>
+
+Note:
+ありがとうございました。参考文献は references.md、記事版は article.md、デモは sandbox/ にあります。
