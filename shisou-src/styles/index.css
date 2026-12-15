@@ -47,3 +47,5 @@
 .slidev-layout h1 + p { opacity: 1; }
 .slidev-layout p { margin: .5rem 0; }
 .tight td { padding: .2rem .5rem; }
+.quote-img { display:block; margin: .4rem auto .6rem; max-height: 52%; max-width: 100%; }
+.caption { font-size: .62rem; color: var(--muted); text-align: center; margin-top: -.2rem; line-height: 1.4; }
