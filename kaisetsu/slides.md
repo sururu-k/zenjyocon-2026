@@ -34,18 +34,18 @@ Note:
 <h2 style="margin-bottom:14px">応募用紙の欄と、この解説の章</h2>
 
 <table class="compact" style="font-size:17px;margin-top:0">
-<tr><th>応募用紙の欄</th><th>この解説で詳しく書いたこと</th><th>章</th></tr>
-<tr><td>作品概要（一言キャッチ・課題・仕組み・工夫）</td><td>三つの答えと、答えごとに頼る前提</td><td>序・5・6</td></tr>
-<tr><td>出発点（Szabo「The God Protocols」）</td><td>神様のプロトコルと、その限界</td><td>2</td></tr>
-<tr><td>作品詳細①（課題・背景）</td><td>もやもやから、問いが変わるまで</td><td>1</td></tr>
-<tr><td>作品詳細②（利用シーンと価値・波及効果・将来の構想）</td><td>Sumi の 5 場面とのつながり、これからの構想</td><td>7・14</td></tr>
-<tr><td>作品詳細③（開発概要・証明技術の選び方）</td><td>部品の理論と選び方、三つの証明系と測った数値</td><td>3・4・8</td></tr>
-<tr><td>作品詳細④（システム構成図）</td><td>構成図を 1 枚まるごと（第 5 章の最初）</td><td>5</td></tr>
-<tr><td>作品詳細⑤（処理の流れ）</td><td>表・ポリシー・ログと、三値</td><td>5</td></tr>
-<tr><td>作品詳細⑥⑦（作品の形・見せ方）</td><td>動くデモ、画面、スイッチ盤、まるみえ</td><td>6・9</td></tr>
-<tr><td>作品詳細⑧（探究のプロセス）</td><td>会話とメモ、Lean、結論「何も分からなくなった」</td><td>1・9・13</td></tr>
-<tr><td>作品詳細⑨（倫理・法的遵守）</td><td>性能・セキュリティ・プライバシー・法律の点検</td><td>10</td></tr>
-<tr><td>参考（先行研究の思考モデル）</td><td>借りた考え方と、作ったもの</td><td>12・references.md</td></tr>
+<tr><th style="padding:6px 12px">応募用紙の欄</th><th style="padding:6px 12px">この解説で詳しく書いたこと</th><th style="padding:6px 12px">章</th></tr>
+<tr><td style="padding:5px 12px;line-height:1.35">作品概要（一言キャッチ・課題・仕組み・工夫）</td><td style="padding:5px 12px;line-height:1.35">三つの答えと、答えごとに頼る前提</td><td style="padding:5px 12px;line-height:1.35">序・5・6</td></tr>
+<tr><td style="padding:5px 12px;line-height:1.35">出発点（Szabo「The God Protocols」）</td><td style="padding:5px 12px;line-height:1.35">神様のプロトコルと、その限界</td><td style="padding:5px 12px;line-height:1.35">2</td></tr>
+<tr><td style="padding:5px 12px;line-height:1.35">作品詳細①（課題・背景）</td><td style="padding:5px 12px;line-height:1.35">もやもやから、問いが変わるまで</td><td style="padding:5px 12px;line-height:1.35">1</td></tr>
+<tr><td style="padding:5px 12px;line-height:1.35">作品詳細②（利用シーンと価値・波及効果・将来の構想）</td><td style="padding:5px 12px;line-height:1.35">Sumi の 5 場面とのつながり、これからの構想</td><td style="padding:5px 12px;line-height:1.35">7・14</td></tr>
+<tr><td style="padding:5px 12px;line-height:1.35">作品詳細③（開発概要・証明技術の選び方）</td><td style="padding:5px 12px;line-height:1.35">部品の理論と選び方、三つの証明系と測った数値</td><td style="padding:5px 12px;line-height:1.35">3・4・8</td></tr>
+<tr><td style="padding:5px 12px;line-height:1.35">作品詳細④（システム構成図）</td><td style="padding:5px 12px;line-height:1.35">スイッチ盤（場面ごとの信頼の置き場所）を 2 枚まるごと（第 5 章の最初）</td><td style="padding:5px 12px;line-height:1.35">5</td></tr>
+<tr><td style="padding:5px 12px;line-height:1.35">作品詳細⑤（処理の流れ）</td><td style="padding:5px 12px;line-height:1.35">表・ポリシー・ログと、三値</td><td style="padding:5px 12px;line-height:1.35">5</td></tr>
+<tr><td style="padding:5px 12px;line-height:1.35">作品詳細⑥⑦（作品の形・見せ方）</td><td style="padding:5px 12px;line-height:1.35">動くデモ、画面、スイッチ盤、まるみえ</td><td style="padding:5px 12px;line-height:1.35">6・9</td></tr>
+<tr><td style="padding:5px 12px;line-height:1.35">作品詳細⑧（探究のプロセス）</td><td style="padding:5px 12px;line-height:1.35">会話とメモ、Lean、結論「何も分からなくなった」</td><td style="padding:5px 12px;line-height:1.35">1・9・13</td></tr>
+<tr><td style="padding:5px 12px;line-height:1.35">作品詳細⑨（倫理・法的遵守）</td><td style="padding:5px 12px;line-height:1.35">性能・セキュリティ・プライバシー・法律の点検</td><td style="padding:5px 12px;line-height:1.35">10</td></tr>
+<tr><td style="padding:5px 12px;line-height:1.35">参考（先行研究の思考モデル）</td><td style="padding:5px 12px;line-height:1.35">借りた考え方と、作ったもの</td><td style="padding:5px 12px;line-height:1.35">12・references.md</td></tr>
 </table>
 
 Note:
@@ -774,13 +774,53 @@ Note:
 
 <p class="section-tag">仕組み</p>
 
-<div class="figure" style="margin-top:4px">
-<img style="height:570px" src="img/switcha-architecture.png" alt="システム構成図。患者・医師と AI エージェントのやり取りの途中に、pentect 型のプロキシ（記録の境界）を置き、何を読んだか・何を決めたかを記録する。参照ログは非公開で手元に残り、検証器（Rust の芯、同じ芯を zkVM で）が、公開される指紋（資料の root、ポリシーの指紋）を使って、決める前に決められた節を読んだかを調べる。外へ出るのは判定と証明だけで、保険会社などが中身を見ずに受け取る。結果は満たす・未参照・棄権の三つに分けて出し、使うかどうかは人が決める">
-<p class="caption">システム構成図（最初の設計：pentect 型プロキシ → zkVM の検証器 → 判定と証明だけ外へ、＋スイッチ）</p>
+## 信頼を、どこに置くか — 場面ごとに切り替える（1/2）
+
+<div style="display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center">
+<div class="figure shot" style="margin:0">
+<img style="height:510px" src="img/shot-switch.png" alt="SWITCHA のスイッチ盤の上半分。学校・AI エージェント・医療の各行に、問いと、権威に任せる・機械が確かめる・人が引き受けるの切り替えがあり、機械が確かめるを選んだときの仕組み、頼っているもの、実際の検証結果（満たす・未参照・棄権）が並ぶ">
+</div>
+<div class="panel blue"><p class="small">同じ問いでも、信頼は</p><p><span class="pill gray">権威</span></p><p><span class="pill">機械</span></p><p><span class="pill purple">人</span></p><p class="small">のどこにも置ける。置き方で <strong>頼っているもの</strong> が変わる。</p></div>
 </div>
 
 Note:
-システム構成図です。中身は手元に残し、外へ出るのは判定と証明だけです。
+SWITCHA の全体を、スイッチ盤の画面で見せます。行が場面で、前の作品 Sumi の 5 つの場面です。この 1 枚目は、学校、AI エージェント、医療の 3 行です。
+各行には問いがあり、信頼の置き場所を、権威に任せる、機械が確かめる、人が引き受ける、の三つから選べます。いまは三つとも、機械が確かめるを選んでいます。学校と医療の行には、実際に検証器を動かした結果が並んでいます。12 月版を読んでから案内すれば満たす、段差を読まずに案内すれば未参照、工事の前の 11 月版で案内すれば棄権です。
+機械が確かめるを選んだときの中身は、手元に残ります。外へ出るのは判定と証明だけです。その仕組みは、このあとの構成図で見ます。
+
+---
+
+<p class="section-tag">仕組み</p>
+
+## 信頼を、どこに置くか — 場面ごとに切り替える（2/2）
+
+<div style="display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center">
+<div class="figure shot" style="margin:0">
+<img style="height:470px" src="img/shot-switch-2.png" alt="SWITCHA のスイッチ盤の下半分。企業・店と AI への境界の行。下に、状態の意味（動く・試作・設計）と、学校・薬・病院・工事・ログはすべて架空であることが書かれている">
+</div>
+<div class="panel blue"><p class="small">スイッチは、検証のオンオフではない。</p><p><strong>信頼の置き場所を、場面ごとに人が選ぶ</strong>。</p></div>
+</div>
+<p class="caption">SWITCHA のスイッチ盤の画面。状態は「動く／試作／設計」で分けている</p>
+
+Note:
+2 枚目は、企業・店と、AI への境界の 2 行です。各行の右には、動く、試作、設計の状態を付けています。動くは、このリポジトリで実行して確かめたもの。試作は一部だけ動かしたもの。設計は、コードをまだつないでいないものです。学校も薬も病院も工事もログも、すべて架空です。
+ここで言うスイッチは、検証をオンにしたりオフにしたりするものではありません。信頼をどこに置くか、権威に任せるか、機械が確かめるか、人が引き受けるかを、場面ごとに人が選ぶためのものです。どの置き方を選んでも、何かに頼っています。スイッチ盤は、その頼っているものを並べて見せます。
+
+---
+
+<p class="section-tag">仕組み</p>
+
+## 仕組みの図：記録の境界 → 検証器 → 判定だけ外へ
+
+<div class="figure" style="margin-top:4px">
+<img style="height:370px" src="img/switcha-architecture.png" alt="仕組みの図。患者・医師と AI エージェントのやり取りの途中に、pentect 型のプロキシ（記録の境界）を置き、何を読んだか・何を決めたかを記録する。参照ログは非公開で手元に残り、検証器（Rust の芯、同じ芯を zkVM で）が、公開される指紋（資料の root、ポリシーの指紋）を使って、決める前に決められた節を読んだかを調べる。外へ出るのは判定と証明だけで、保険会社などが中身を見ずに受け取る。結果は満たす・未参照・棄権の三つに分けて出し、使うかどうかは人が決める">
+<p class="caption">仕組みの図（最初の設計：pentect 型プロキシ → zkVM の検証器 → 判定と証明だけ外へ、＋スイッチ）</p>
+</div>
+
+<p class="takeaway">中身は手元に残し、<strong>外へ出るのは判定と証明だけ</strong>。</p>
+
+Note:
+仕組みの図です。中身は手元に残し、外へ出るのは判定と証明だけです。
 患者や医師は、ふだんどおり AI に相談します。その途中に、pentect 型のプロキシを記録の境界として置き、何を読んだか、何を決めたかを記録します。参照ログは非公開のまま手元に残ります。
 検証器は Rust で書いた芯で、同じ芯を zkVM の中でも動かします。発行元が出す資料の root と、作者と理由つきのポリシーの指紋を使って、決める前に、決められた資料の節を読んだかを調べます。
 保険会社などに渡るのは、判定と証明だけです。結果は満たす・未参照・棄権の三つに分けて出すだけで、支払いに使うかは保険会社と加入者が決めます。機械は可否を自動で決めません。
@@ -1054,21 +1094,19 @@ Note:
 
 <p class="section-tag">デモ</p>
 
-## スイッチ盤：信頼の置き場所を、場面ごとに人が選ぶ
+## スイッチ盤：切り替えると、頼っているものが変わる
 
-<div class="grid lt" style="align-items:center">
-<div class="figure shot" style="margin:0"><img src="img/shot-switch.png" alt="場面ごとに、権威に任せる・機械が確かめる・人が引き受けるを切り替える画面" style="height:500px"></div>
-<div>
-<p><span class="pill gray">権威に任せる</span></p>
-<p><span class="pill">機械が確かめる</span></p>
-<p><span class="pill purple">人が引き受ける</span></p>
-<p class="takeaway"><strong>場面ごとに、人が選ぶ</strong>。</p>
-<p class="small muted">Sumi の 5 場面を、一つの検証器とこのスイッチ盤にまとめた（第 7 章）。</p>
+<div class="figure shot" style="margin:0">
+<img style="height:114px;margin-bottom:6px" src="img/shot-switch-school-authority.png" alt="学校の行で、権威に任せるを選んだ画面。事務室の掲示と、案内した人を信じる。頼っているもの：掲示が最新である、案内した人が掲示を読んだ">
+<img style="height:166px;margin-bottom:6px" src="img/shot-switch-school-machine.png" alt="学校の行で、機械が確かめるを選んだ画面。頼っているもの：ハッシュの衝突耐性、事務室の表の中身が正しい、ログに抜けがない。実際の検証結果が 5 通り並ぶ">
+<img style="height:114px" src="img/shot-switch-school-human.png" alt="学校の行で、人が引き受けるを選んだ画面。道が本当に通れるかは、生徒会と事務室が確かめて台帳に受け入れを残す（設計）">
 </div>
-</div>
+
+<p class="takeaway">学校の行を切り替えた 3 通り。<strong>場面ごとに、人が選ぶ</strong>。</p>
 
 Note:
-スイッチ盤です。権威に任せる、機械が確かめる、人が引き受ける。場面ごとに、人が選びます。
+スイッチ盤で、学校の行を切り替えた 3 通りです。権威に任せると、掲示が最新であることと、案内した人が掲示を読んだことに頼ります。機械が確かめると、ハッシュの衝突耐性、事務室の表の中身が正しいこと、ログに抜けがないことに頼ります。人が引き受けると、道が本当に通れるかを生徒会と事務室が確かめて、台帳に受け入れを残します。これはまだ設計です。
+どれを選んでも、何かに頼っています。どこに置くかは、場面ごとに人が選びます。
 Sumi の 5 場面を、一つの検証器とこのスイッチ盤にまとめました。それぞれの場面は第 7 章で見ます。
 
 ---
@@ -1111,55 +1149,113 @@ Sumi は場面ごとに別々の試作で、暗号で確かめられるかの合
 
 <p class="section-tag">Sumi の 5 場面から</p>
 
-## 学校：文書の証明から、校内案内へ
+## 学校（1/2）：Sumi で作ったもの
 
-<div class="grid">
-<div class="panel">
-<p class="label">Sumi で作ったもの：文書の証明・Write・Gate・Prove</p>
-<ul>
-<li><strong>仕組み</strong>：ブラウザの中で証明を作る（Noir）。数を隠したまま合計を示す（Pedersen + Schnorr）</li>
-<li><strong>確かめられること</strong>：原文を見せずに、指定した語がないこと（最小実験）。承認したあとに変えると失効する</li>
-<li><strong>前提</strong>：実用のアプリではなく、仮説を確かめるための試作</li>
-</ul>
-</div>
-<div class="panel blue">
-<p class="label">SWITCHA-Kakehashi：スイッチ盤の「学校」</p>
-<p class="small"><strong>AI の校内の道案内は、最新の通行止めと段差を読んでから案内したか</strong></p>
-<ul>
-<li>事務室が節を公開し、Kakehashi が案内のログを検証する</li>
-<li>12 月版を読んでから案内 → 満たす ／ 段差を読まずに案内 → 未参照 ／ 工事の前の 11 月版で案内 → 棄権</li>
-<li><strong>頼っているもの</strong>：ハッシュの衝突耐性、事務室の表の中身が正しい、ログに抜けがない</li>
-</ul>
-</div>
-</div>
+<p class="lead">文書の証明・Write・Gate・Prove</p>
 
-<p class="source">校内案内の地図データで試した</p>
+<div class="grid three eq">
+<div class="panel"><p class="label">仕組み</p><p>ブラウザの中で証明を作る（Noir）。数を隠したまま合計を示す（Pedersen + Schnorr）</p></div>
+<div class="panel"><p class="label">確かめられること</p><p>原文を見せずに、指定した語がないこと（最小実験）。承認したあとに変えると失効する</p></div>
+<div class="panel purple"><p class="label">前提</p><p>実用のアプリではなく、仮説を確かめるための試作</p></div>
+</div>
 
 Note:
 学校の場面です。Sumi では、文書の証明、Write、Gate、Prove を作りました。原文を見せずに指定した語がないことを示す最小実験と、承認したあとに変えると失効する仕組みです。実用のアプリではなく、仮説を確かめるための試作でした。
-SWITCHA-Kakehashi では、AI の校内の道案内が、最新の通行止めと段差を読んでから案内したかを確かめます。事務室が節を公開し、Kakehashi が案内のログを検証します。校内案内の地図データで試しました。
 
 ---
 
 <p class="section-tag">Sumi の 5 場面から</p>
 
-## AI エージェント：Agent Runtime から、Codex の境目の観測へ
+## 学校（2/2）：SWITCHA のスイッチ盤の行
 
-<div class="grid">
+<div class="panel blue"><p class="label">スイッチ盤の「学校」の問い</p><p class="big">AI の校内の道案内は、最新の通行止めと段差を読んでから案内したか</p></div>
+
+<div class="grid tl" style="margin-top:22px">
 <div class="panel">
-<p class="label">Sumi で作ったもの：Sumi Agent Runtime</p>
+<p class="label">どう確かめるか</p>
 <ul>
-<li><strong>仕組み</strong>：署名つきの決まり、1 か所の関門、期間の支出上限、書き換えると分かる記録（ハッシュ連鎖のログ）</li>
-<li><strong>確かめられること</strong>：並行して動かしても上限を超えない制御、内容に縛った承認</li>
-<li><strong>前提</strong>：状態はメモリの上。JS の実行系全体は検証していない</li>
+<li>事務室が節を公開し、Kakehashi が案内のログを検証する</li>
+<li>12 月版を読んでから案内 → <strong>満たす</strong></li>
+<li>段差を読まずに案内 → <strong>未参照</strong></li>
+<li>工事の前の 11 月版で案内 → <strong>棄権</strong></li>
 </ul>
 </div>
-<div class="panel blue">
-<p class="label">SWITCHA-Kakehashi：スイッチ盤の「AI エージェント」</p>
-<p class="small"><strong>AI は、決める前に、決められた資料の節を読んだか</strong></p>
+<div class="panel purple">
+<p class="label">頼っているもの</p>
 <ul>
-<li>本物の Codex を手元の偽のモデルにつなぎ、提供元との境目で「読んだ」「決めた」を観測して検証する</li>
-<li><strong>頼っているもの</strong>：ハッシュの衝突耐性、ログに抜けがない</li>
+<li>ハッシュの衝突耐性</li>
+<li>事務室の表の中身が正しい</li>
+<li>ログに抜けがない</li>
+</ul>
+</div>
+</div>
+
+Note:
+SWITCHA-Kakehashi では、AI の校内の道案内が、最新の通行止めと段差を読んでから案内したかを確かめます。事務室が節を公開し、Kakehashi が案内のログを検証します。
+12 月版を読んでから案内すれば満たす、段差を読まずに案内すれば未参照、工事の前の 11 月版で案内すれば棄権です。次の 1 枚で、使った校内案内の試作の画面を見せます。
+
+---
+
+<p class="section-tag">Sumi の 5 場面から</p>
+
+## 校内案内の試作：地図の経路を、読むべき節にする
+
+<div class="grid tl" style="align-items:center">
+<div class="figure shot" style="margin:0">
+<img style="height:360px" src="img/campus-route.png" alt="校内案内の試作の画面。出発地に受付、目的地に E205、利用条件に条件を指定しないを選び、2 階の地図に受付から E205 までの経路を太い点線で示している">
+<p class="caption">校内案内の試作の画面（提供された校内地図。掲載の許可あり）。受付 → E205、7 地点</p>
+</div>
+<div class="panel">
+<ul>
+<li>試作の経路探索で、受付から各部屋への経路を求める</li>
+<li>部屋ごとに「通行止め」と「段差」の節を作り、事務室の表にする</li>
+<li>12 月版は、<strong>架空の工事</strong>で廊下を 1 区間止める。経路は 7 地点から 16 地点の遠回りに変わる</li>
+</ul>
+</div>
+</div>
+
+<p class="takeaway purple">「満たす」は、最新の版を案内の前に読んだ、まで。<strong>道が通れるかは保証しない</strong>。</p>
+
+Note:
+校内案内の試作の画面です。提供された校内地図を使っていて、掲載の許可をもらっています。出発地に受付、目的地に E205 を選ぶと、2 階の地図に 7 地点の経路が出ます。
+アダプターは、この試作の経路探索をそのまま使って、部屋ごとに通行止めと段差の節を作り、事務室の表にします。12 月版では、架空の工事で廊下を 1 区間止めます。すると経路は 7 地点から 16 地点の遠回りに変わります。
+校内案内の試作は、同じ階の道は平坦と仮定していて、実測はしていません。Kakehashi で満たすと出ても、それは最新の版の本文を案内の前に読んだ、というところまでです。道が本当に通れるかは保証しません。
+
+---
+
+<p class="section-tag">Sumi の 5 場面から</p>
+
+## AI エージェント（1/2）：Sumi で作ったもの
+
+<p class="lead">Sumi Agent Runtime</p>
+
+<div class="grid three eq">
+<div class="panel"><p class="label">仕組み</p><p>署名つきの決まり、1 か所の関門、期間の支出上限、書き換えると分かる記録（ハッシュ連鎖のログ）</p></div>
+<div class="panel"><p class="label">確かめられること</p><p>並行して動かしても上限を超えない制御、内容に縛った承認</p></div>
+<div class="panel purple"><p class="label">前提</p><p>状態はメモリの上。JS の実行系全体は検証していない</p></div>
+</div>
+
+Note:
+AI エージェントの場面です。Sumi では Agent Runtime を作りました。署名つきポリシー、単一のゲート、期間の支出上限、ハッシュ連鎖の監査ログです。状態はメモリの上で、JS の実行系全体は検証していません。
+
+---
+
+<p class="section-tag">Sumi の 5 場面から</p>
+
+## AI エージェント（2/2）：SWITCHA のスイッチ盤の行
+
+<div class="panel blue"><p class="label">スイッチ盤の「AI エージェント」の問い</p><p class="big">AI は、決める前に、決められた資料の節を読んだか</p></div>
+
+<div class="grid tl" style="margin-top:22px">
+<div class="panel">
+<p class="label">どう確かめるか</p>
+<p>本物の Codex を手元の偽のモデルにつなぎ、提供元との境目で「読んだ」「決めた」を観測して検証する</p>
+</div>
+<div class="panel purple">
+<p class="label">頼っているもの</p>
+<ul>
+<li>ハッシュの衝突耐性</li>
+<li>ログに抜けがない</li>
 </ul>
 </div>
 </div>
@@ -1167,97 +1263,141 @@ SWITCHA-Kakehashi では、AI の校内の道案内が、最新の通行止め�
 <p class="takeaway">署名つきポリシーとハッシュ連鎖のログは、そのまま <strong>「読んだ」「決めた」の記録</strong> につながった。</p>
 
 Note:
-AI エージェントの場面です。Sumi では Agent Runtime を作りました。署名つきポリシー、単一のゲート、期間の支出上限、ハッシュ連鎖の監査ログです。状態はメモリの上で、JS の実行系全体は検証していません。
 SWITCHA-Kakehashi では、AI が決める前に、決められた資料の節を読んだかを確かめます。本物の Codex を手元の偽のモデルにつなぎ、提供元との境目で「読んだ」「決めた」を観測して検証します。
 
 ---
 
 <p class="section-tag">Sumi の 5 場面から</p>
 
-## 医療：選択的開示から、架空の薬へ
+## 医療（1/2）：Sumi で作ったもの
 
-<div class="grid">
-<div class="panel">
-<p class="label">Sumi で作ったもの：選択的開示</p>
-<ul>
-<li><strong>仕組み</strong>：項目ごとに指紋を作り、病院が署名する（SD-JWT 風）。緊急時は n 人中 k 人で開ける</li>
-<li><strong>確かめられること</strong>：病院が署名した検査結果から、患者が選んだ項目だけを見せる。同意を取り消せる</li>
-<li><strong>前提</strong>：述語は発行者が判定済み（ZK の範囲証明ではない）</li>
-</ul>
+<p class="lead">選択的開示</p>
+
+<div class="grid three eq">
+<div class="panel"><p class="label">仕組み</p><p>項目ごとに指紋を作り、病院が署名する（SD-JWT 風）。緊急時は n 人中 k 人で開ける</p></div>
+<div class="panel"><p class="label">確かめられること</p><p>病院が署名した検査結果から、患者が選んだ項目だけを見せる。同意を取り消せる</p></div>
+<div class="panel purple"><p class="label">前提</p><p>述語は発行者が判定済み（ZK の範囲証明ではない）</p></div>
 </div>
-<div class="panel blue">
-<p class="label">SWITCHA-Kakehashi：スイッチ盤の「医療」</p>
-<p class="small"><strong>処方の下書きを作る前に、薬の禁忌と相互作用を読んだか</strong></p>
+
+Note:
+医療の場面です。Sumi では選択的開示を作りました。病院が署名した検査結果から、患者が選んだ項目だけを見せます。ただし述語は発行者が判定済みで、ゼロ知識の範囲証明ではありません。
+
+---
+
+<p class="section-tag">Sumi の 5 場面から</p>
+
+## 医療（2/2）：SWITCHA のスイッチ盤の行
+
+<div class="panel blue"><p class="label">スイッチ盤の「医療」の問い</p><p class="big">処方の下書きを作る前に、薬の禁忌と相互作用を読んだか</p></div>
+
+<div class="grid tl" style="margin-top:22px">
+<div class="panel">
+<p class="label">どう確かめるか</p>
 <ul>
 <li>添付文書の節を発行元が公開し、Kakehashi が処方のログを検証する。中身を隠して渡すなら zkVM・Groth16</li>
 <li>第 5・6 章の架空の薬の例そのもの</li>
-<li><strong>頼っているもの</strong>：ハッシュの衝突耐性、発行元の表の中身が正しい、ログに抜けがない</li>
+</ul>
+</div>
+<div class="panel purple">
+<p class="label">頼っているもの</p>
+<ul>
+<li>ハッシュの衝突耐性</li>
+<li>発行元の表の中身が正しい</li>
+<li>ログに抜けがない</li>
 </ul>
 </div>
 </div>
 
 Note:
-医療の場面です。Sumi では選択的開示を作りました。病院が署名した検査結果から、患者が選んだ項目だけを見せます。ただし述語は発行者が判定済みで、ゼロ知識の範囲証明ではありません。
 SWITCHA-Kakehashi では、処方の下書きを作る前に、薬の禁忌と相互作用を読んだかを確かめます。第 5 章と第 6 章で見た架空の薬の例そのものです。
 
 ---
 
 <p class="section-tag">Sumi の 5 場面から</p>
 
-<h2 class="long">企業・社会：秘匿の共同購入から、分散 IdP・募金・店へ</h2>
+## 企業・社会（1/2）：Sumi で作ったもの
 
-<div class="grid">
-<div class="panel">
-<p class="label">Sumi で作ったもの：秘匿の共同購入・共同配送</p>
-<ul>
-<li><strong>仕組み</strong>：数量を 3 つに分けて別々の集計担当に渡す（秘密分散）。数が決めた範囲に収まることも示す（範囲証明）</li>
-<li><strong>確かめられること</strong>：各社の数量を明かさず総数だけを復元。二重の提出を拒む、最低 3 社</li>
-<li><strong>前提</strong>：3 つの集計担当が結託しない</li>
-</ul>
+<p class="lead">秘匿の共同購入・共同配送</p>
+
+<div class="grid three eq">
+<div class="panel"><p class="label">仕組み</p><p>数量を 3 つに分けて別々の集計担当に渡す（秘密分散）。数が決めた範囲に収まることも示す（範囲証明）</p></div>
+<div class="panel"><p class="label">確かめられること</p><p>各社の数量を明かさず総数だけを復元。二重の提出を拒む、最低 3 社</p></div>
+<div class="panel purple"><p class="label">前提</p><p>3 つの集計担当が結託しない</p></div>
 </div>
+
+Note:
+企業・社会の場面です。Sumi では秘匿の共同購入を作りました。各社の数量を明かさず、総数だけを復元します。3 つの集計担当が結託しないことが前提です。
+
+---
+
+<p class="section-tag">Sumi の 5 場面から</p>
+
+## 企業・社会（2/2）：SWITCHA のスイッチ盤の行
+
+<div class="grid tl">
 <div class="panel blue">
-<p class="label">SWITCHA-Kakehashi：スイッチ盤の「企業・店」</p>
+<p class="label">スイッチ盤の「企業・店」</p>
 <ul>
 <li><strong>店</strong>：集計の証明の結果を見てから発注したか、ロボットが商品ラベルのアレルギー表示を見てから選んだかを Kakehashi で確かめる</li>
 <li><strong>分散 IdP</strong>：前提の受け入れに委員会（3 人中 2 人）の FROST 署名。手元で試作</li>
 <li><strong>JPYC-bokin の規格</strong>：募金の運営者が前提を引き受ける。試作</li>
-<li class="small"><strong>頼っているもの</strong>：3 つの集計担当が結託しない、ロボットのログに抜けがない、商品ラベルが正しい</li>
+</ul>
+</div>
+<div class="panel purple">
+<p class="label">頼っているもの</p>
+<ul>
+<li>3 つの集計担当が結託しない</li>
+<li>ロボットのログに抜けがない</li>
+<li>商品ラベルが正しい</li>
 </ul>
 </div>
 </div>
 
 Note:
-企業・社会の場面です。Sumi では秘匿の共同購入を作りました。各社の数量を明かさず、総数だけを復元します。3 つの集計担当が結託しないことが前提です。
 SWITCHA-Kakehashi では、店の例として、集計の証明の結果を見てから発注したか、ロボットが商品ラベルのアレルギー表示を見てから選んだかを確かめます。分散 IdP では、前提の受け入れに委員会 3 人中 2 人の署名を付けます。JPYC-bokin の規格では、募金の運営者が前提を引き受けます。
 
 ---
 
 <p class="section-tag">Sumi の 5 場面から</p>
 
-## AI への境界：Sumi Boundary から、pentect へ
+## AI への境界（1/2）：Sumi で作ったもの
 
-<div class="grid">
-<div class="panel">
-<p class="label">Sumi で作ったもの：Sumi Boundary</p>
-<ul>
-<li><strong>仕組み</strong>：手元（127.0.0.1）のプロキシで、秘密の値をハンドルに置き換える</li>
-<li><strong>確かめられること</strong>：AI へ送る前に、秘密の値を推測できないハンドルに置き換え、手元でツールを動かすときだけ戻す</li>
-<li><strong>前提</strong>：考え方は既存の製品 pentect を参考にした（コードは流用していない）</li>
-</ul>
+<p class="lead">Sumi Boundary</p>
+
+<div class="grid three eq">
+<div class="panel"><p class="label">仕組み</p><p>手元（127.0.0.1）のプロキシで、秘密の値をハンドルに置き換える</p></div>
+<div class="panel"><p class="label">確かめられること</p><p>AI へ送る前に、秘密の値を推測できないハンドルに置き換え、手元でツールを動かすときだけ戻す</p></div>
+<div class="panel purple"><p class="label">前提</p><p>考え方は既存の製品 pentect を参考にした（コードは流用していない）</p></div>
 </div>
-<div class="panel blue">
-<p class="label">SWITCHA-Kakehashi：スイッチ盤の「AI への境界」</p>
-<p class="small"><strong>AI に送る前に、秘密を外したか。何を読んで何を決めたかの記録に抜けはないか</strong></p>
+
+Note:
+AI への境界の場面です。Sumi では Boundary を作りました。AI へ送る前に、秘密の値を推測できないハンドルに置き換え、手元でツールを動かすときだけ元に戻します。考え方は既存の製品 pentect を参考にしました。コードは流用していません。
+
+---
+
+<p class="section-tag">Sumi の 5 場面から</p>
+
+## AI への境界（2/2）：SWITCHA のスイッチ盤の行
+
+<div class="panel blue"><p class="label">スイッチ盤の「AI への境界」の問い</p><p class="big">AI に送る前に、秘密を外したか。何を読んで何を決めたかの記録に抜けはないか</p></div>
+
+<div class="grid tl" style="margin-top:22px">
+<div class="panel">
+<p class="label">どう確かめるか</p>
 <ul>
 <li>pentect のプラグインが、提供元へ送るリクエストを手元の記録係へ送り、Kakehashi が「読んだ」「決めた」を検証する</li>
 <li>記録係から検証までは動く。<strong>プラグインを実際の pentect に入れて動かしてはいない</strong></li>
-<li><strong>頼っているもの</strong>：pentect の実装が正しい</li>
+</ul>
+</div>
+<div class="panel purple">
+<p class="label">頼っているもの</p>
+<ul>
+<li>pentect の実装が正しい</li>
 </ul>
 </div>
 </div>
 
 Note:
-AI への境界の場面です。Sumi では Boundary を作りました。AI へ送る前に、秘密の値を推測できないハンドルに置き換え、手元でツールを動かすときだけ元に戻します。考え方は既存の製品 pentect を参考にしました。コードは流用していません。
 SWITCHA-Kakehashi では、pentect のプラグインが、提供元へ送るリクエストを手元の記録係へ送り、Kakehashi が読んだ・決めたを検証します。記録係から検証までは動きますが、プラグインを実際の pentect に入れて動かしてはいません。
 
 ---
