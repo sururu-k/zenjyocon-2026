@@ -457,7 +457,29 @@ section.chapter .bignum{position:absolute;right:150px;bottom:330px;font-family:"
 #thought .tg p:not(.tn){font-size:26px;line-height:1.5;color:#475569;margin:0}
 #thought .tc{position:absolute;left:112px;right:104px;bottom:118px;font-size:32px;line-height:1.6;color:#0b1f3a;margin:0}
 #thought .tc b{color:#087773;font-size:40px}
-</style></head><body>
+</style><style>
+.xs{font-size:26px;line-height:1.45;color:#334155}
+.xt{width:100%;border-collapse:collapse;margin-top:28px;font-size:26px}
+.xt th{background:#0b1f3a;color:#fff;text-align:left;padding:14px 18px;font-weight:700}
+.xt td{padding:14px 18px;border-bottom:1px solid #e2e8f0;color:#334155;vertical-align:top}
+.xt td:first-child{font-weight:700;color:#0b1f3a;white-space:nowrap}
+.xt tr:nth-child(even) td{background:#f8fafc}
+.xt .nw{color:#087773;font-weight:700}
+.xg{display:grid;gap:28px;margin-top:36px}
+.xg3{grid-template-columns:repeat(3,1fr)}.xg4{grid-template-columns:repeat(4,1fr)}.xg2{grid-template-columns:1fr 1fr}
+.xc{background:#f8fafc;border-radius:20px;padding:30px 32px}
+.xc h3{margin-bottom:12px}.xc p{font-size:25px;line-height:1.5;color:#475569}
+.xc .n{font-family:'Source Sans 3';font-size:28px;font-weight:900;color:#087773;margin-bottom:6px}
+.v-ok{border-top:0;background:#e6f4f1}.v-ok h3{color:#087773}
+.v-mi{background:#fff4e5}.v-mi h3{color:#b45309}
+.v-ab{background:#eef2ff}.v-ab h3{color:#4338ca}
+.ximg{border-radius:14px;box-shadow:0 6px 24px rgba(11,31,58,.15);display:block;max-width:100%}
+.xcap{font-size:22px;color:#64748b;margin-top:10px}
+.xq{margin-top:auto;font-size:30px;color:#0b1f3a;background:#f1f5f9;border-radius:16px;padding:22px 30px}
+.xq b{color:#087773}
+.xbig{font-family:'Zen Kaku Gothic New';font-size:84px;font-weight:900;color:#0b1f3a;line-height:1.25}
+</style>
+</head><body>
 <div id="stage" class="stage">
 <section id="cover" style="background:#FFFFFF">
 <p class="kicker">全国情報教育コンテスト ・ 2026 ・ SUMI の続き</p>
@@ -492,6 +514,83 @@ section.chapter .bignum{position:absolute;right:150px;bottom:330px;font-family:"
 </div>
 <p class="tc">何を・何が・なぜ保証しているかを詰めたら、何も分からなくなった。<br><b>だから、確かめた境界を、そのまま見せる。</b></p>
 </section>
+<section style="background:#FFFFFF" id="diff"><p class="eyebrow">ブラッシュアップ</p><h2>Sumi から、何が変わったか</h2>
+<table class="xt"><tr><th></th><th>前の作品 Sumi</th><th>本作 SWITCHA-Kakehashi</th></tr>
+<tr><td>問い</td><td>暗号で、中身を見せずに確かめられるか</td><td class="nw">確かめる道具は、誰が確かめるのか</td></tr>
+<tr><td>機械の答え</td><td>合否（通る／通らない）</td><td class="nw">満たす・未参照・棄権の三値 ＋ 頼る前提の一覧</td></tr>
+<tr><td>前提</td><td>説明文の中に書いた</td><td class="nw">台帳に残し、誰が受け入れたかを委員 3 人中 2 人の署名で示す</td></tr>
+<tr><td>5 つの場面</td><td>場面ごとに別々の試作</td><td class="nw">一つの検証器と一つのスイッチ盤</td></tr>
+<tr><td>材料</td><td>架空のデータ</td><td class="nw">校内案内の実際の地図、ProofPick の実際の検証結果、本物の Codex との境目</td></tr>
+<tr><td>研究</td><td>暗号の部品を使った</td><td class="nw">論文の思考モデルを、動くコードまで落とした</td></tr></table></section>
+<section style="background:#FFFFFF" id="problem"><p class="eyebrow">課題</p><h2>判断の前に、見るべき資料を見たのか</h2>
+<p class="lead">AI や人が判断するとき、「先に見るべき資料を見たか」を、中身を見せずに第三者が確かめる方法がない。</p>
+<div class="xg xg3">
+<div class="xc"><p class="n">例</p><h3>学校の道案内</h3><p>図書館への道を案内する前に、今月の工事情報とバリアフリー情報を見たか。</p></div>
+<div class="xc"><p class="n">いま</p><h3>「確認しました」と言うだけ</h3><p>確かめるには、ログや資料を全部見せるか、相手を信じるかの二択。</p></div>
+<div class="xc"><p class="n">困ること</p><h3>何を信じたかが消える</h3><p>「確かめた」という言葉だけが残り、どこで間違えたかを追えない。</p></div>
+</div><p class="xq">見せずに、<b>見るべき所を見たか</b>だけを確かめたい。</p></section>
+<section style="background:#FFFFFF" id="how"><p class="eyebrow">しくみ</p><h2>四つの手順で、参照を確かめる</h2>
+<div class="xg xg4">
+<div class="xc"><p class="n">01 公開</p><h3>資料の root</h3><p>発行元が資料の節を Merkle 木にまとめ、根（指紋）だけを公開する。</p></div>
+<div class="xc"><p class="n">02 決める</p><h3>ポリシー</h3><p>どの判断の前に、どの節を読むか。作者と理由をつけて公開する。</p></div>
+<div class="xc"><p class="n">03 記録</p><h3>作業ログ</h3><p>読んだ節と、それが公式資料に含まれる証明を、判断と一緒に残す。</p></div>
+<div class="xc"><p class="n">04 確かめる</p><h3>三値で答える</h3><p>判断ごとに、求められた節を先に読んだかを調べる。</p></div>
+</div><p class="xq">中身は見せない。示すのは<b>所属</b>（公式資料の一部か）と<b>順序</b>（判断より前か）だけ。</p></section>
+<section style="background:#FFFFFF" id="three"><p class="eyebrow">合否ではなく三値</p><h2>満たす・未参照・棄権</h2>
+<div class="xg xg3">
+<div class="xc v-ok"><h3>満たす</h3><p>求められた節を、判断の前に読んだ。所属の証明も通った。</p><p class="xcap">例：工事情報と通路の情報を読んでから案内した</p></div>
+<div class="xc v-mi"><h3>未参照</h3><p>求められた節を読んでいない、または判断の後に読んだ。</p><p class="xcap">例：体育館の通路の情報を読まずに案内した</p></div>
+<div class="xc v-ab"><h3>棄権</h3><p>機械には決められない。所属が証明できない、古い版、規則がない。</p><p class="xcap">例：工事前の 11 月版を読んで案内した</p></div>
+</div><p class="xq">機械が閉じた所は機械で閉じ、<b>閉じない所は「棄権」として人間に返す</b>。</p></section>
+<section style="background:#FFFFFF" id="marumie"><p class="eyebrow">作品の形 1</p><h2>まるみえ：答えと、その答えが頼る前提</h2>
+<div class="xg xg2" style="margin-top:24px"><div><img class="ximg" src="img/shot-good.png" alt="満たすの画面"><p class="xcap">読んでから案内した → 満たす（頼る前提は 3 つ）</p></div>
+<div><img class="ximg" src="img/shot-stale.png" alt="棄権の画面"><p class="xcap">古い 11 月版で読んだ → 棄権（公開された版と違う）</p></div></div>
+<p class="xq">ブラウザで開く 1 つの HTML。画面はすべて<b>実際の検証器の出力</b>から作った（例は架空の校内の道案内）。</p></section>
+<section style="background:#FFFFFF" id="switch"><p class="eyebrow">作品の形 2</p><h2>スイッチ盤：信頼の置き場所を、場面ごとに切り替える</h2>
+<div style="display:flex;gap:48px;margin-top:24px;align-items:flex-start"><img class="ximg" src="img/shot-switch.png" alt="スイッチ盤" style="height:640px;width:auto">
+<div style="flex:1"><p class="xs">Sumi の 5 場面ごとに、三つの置き場所を切り替える。</p>
+<div class="xg" style="gap:18px;margin-top:20px"><div class="xc"><h3>権威に任せる</h3><p>これまで通り、相手を信じる。</p></div>
+<div class="xc"><h3>機械が確かめる</h3><p>実際の検証結果（5 通りずつ）が出る。</p></div>
+<div class="xc"><h3>人が引き受ける</h3><p>誰がどの前提を受け入れたか（委員会の署名）が出る。</p></div></div>
+<p class="xcap">学校・AI エージェント・医療・企業と店・AI への境界</p></div></div></section>
+<section style="background:#FFFFFF" id="ledger"><p class="eyebrow">前提の台帳</p><h2>閉じない前提は、隠さず、誰が引き受けたかを残す</h2>
+<div class="xg xg2">
+<div class="xc"><h3>機械が閉じた所</h3><p>資料の所属、参照の順序。動くものにして確かめた。</p></div>
+<div class="xc"><h3>閉じなかった所</h3><p>ルールの正しさ、読んだ内容の使い方、ログの完全性、検証器そのもの。</p></div>
+<div class="xc"><h3>台帳</h3><p>前提の受け入れと取り消し、検証器の版と既知の欠陥を、ハッシュの鎖で書き換えると分かる形で残す。</p></div>
+<div class="xc"><h3>委員 3 人中 2 人の署名</h3><p>FROST 閾値署名。1 人では署名できない。書き換えると鎖が壊れる。</p></div>
+</div></section>
+<section style="background:#FFFFFF" id="tech"><p class="eyebrow">証明技術の選び分け</p><h2>何を隠し、誰に確かめさせるかで選ぶ</h2>
+<table class="xt"><tr><th>技術</th><th>できたこと</th><th>残ること</th></tr>
+<tr><td>zk-SNARK（Groth16）</td><td>どの節かを隠して所属を示す。証明 805 バイト、Ethereum で検証 約 19.6 万 gas</td><td>表が変わると回路を作り直す。準備は 1 人のデモ用</td></tr>
+<tr><td>zkVM（RISC Zero）</td><td>Rust の検証器をそのまま動かし、件数だけ公開。証明 約 3.5 分</td><td>回路を書かずに済むが遅い</td></tr>
+<tr><td>ブロックチェーン</td><td>root と台帳の先頭を記録し、後から書き換えられないようにする</td><td>計算には使わない</td></tr>
+<tr><td>leanVM</td><td>所属の確認を 0.1 秒で証明</td><td>ゼロ知識ではない（開発元が明記、節が特定できた）</td></tr>
+<tr><td>Lean 4</td><td>芯の定理（健全性と完全性）だけを検査</td><td>Rust の実装やハッシュの安全性は前提として残る</td></tr></table></section>
+<section style="background:#FFFFFF" id="lean"><p class="eyebrow">Lean について</p><h2>Lean で検査したのは、芯の定理だけ</h2>
+<div style="display:flex;gap:48px;margin-top:24px;align-items:flex-start"><img class="ximg" src="img/marumie-satisfied_sound.png" alt="Lean4まるみえ" style="width:980px">
+<div style="flex:1"><p class="xs">「満たす」と言ったら、本当に求められた節を先に読んでいる（健全性）。読んでいれば「満たす」と言う（完全性）。</p>
+<p class="xs" style="margin-top:24px">頼る公理は標準の 3 つ。Lean4まるみえで、定理と公理を見える形にした。</p>
+<p class="xs" style="margin-top:24px;color:#b45309">Rust の実装そのもの、ハッシュの安全性は、Lean の外の前提として残る。</p></div></div></section>
+<section style="background:#FFFFFF" id="refs"><p class="eyebrow">学術的なアプローチ</p><h2>先行研究の思考モデルを、低いレイヤに落とす</h2>
+<table class="xt"><tr><th>思考モデル（出典）</th><th>現実に残るもの</th><th>このリポジトリで作ったもの</th></tr>
+<tr><td>神のプロトコル（Szabo 1997）</td><td>入力が現実か、仕様を誰が決めるか</td><td class="nw">前提の一覧と受け入れの台帳</td></tr>
+<tr><td>棄権するモニタ（Kekatos ほか、arXiv:2611.32868）</td><td>証拠が足りないときは決めない（定理 3.1）</td><td class="nw">三値の検証器と、芯の定理</td></tr>
+<tr><td>Zero-Trust FM（Philipp、arXiv:2611.28704）</td><td>検査器も疑い、信じるものを trust manifest に</td><td class="nw">検査器の版と既知の欠陥の台帳</td></tr>
+<tr><td>Safe Autoformalization・FOL-Proof</td><td>十分条件と必要条件の間に残り</td><td class="nw">機械が言える所と人が決める所を分けるポリシー</td></tr>
+<tr><td>Verity・「５つの方法」（Nyx）</td><td>証明できた所から核へ。TCB は移る</td><td class="nw">Rust の検証器 ＋ Lean の芯 ＋ zkVM</td></tr>
+<tr><td>PASTA・FROST</td><td>一点の信頼を分ける</td><td class="nw">委員 3 人中 2 人の署名</td></tr></table>
+<p class="xcap">出典の一覧と照合の記録は、応募用紙の最後のページと参考文献.md</p></section>
+<section style="background:#FFFFFF" id="future"><p class="eyebrow">将来の構想</p><h2>信頼の置き場所を、人が切り替えられる社会へ</h2>
+<div class="xg xg3">
+<div class="xc"><p class="n">見た目</p><h3>3 画面を一続きに</h3><p>スイッチ盤で場面を選ぶ → まるみえで答えと前提 → 台帳で誰が引き受けたか。</p></div>
+<div class="xc"><p class="n">実機</p><h3>本物の境界で</h3><p>AI との境界（pentect）で記録する。学校が公開するバリアフリー情報で試す。</p></div>
+<div class="xc"><p class="n">本番へ</p><h3>証明を本番に近づける</h3><p>多人数のセレモニー、配り手なしの鍵の生成、root をブロックチェーンに。</p></div>
+</div><p class="xq">確かめる道具を受け入れることは、<b>足りない知識のまま土台を引き受ける行為</b>ではないか。</p></section>
+<section style="background:#FFFFFF" id="end"><p class="eyebrow">まとめ</p>
+<p class="xbig" style="margin-top:40px">確かめた所と、<br>確かめきれない所を、<br>分けて見せる。</p>
+<p class="lead" style="margin-top:48px">機械は境界を示し、決めるのは人間。Sumi の「見せずに、確かめる」を、「どこまで確かめたか」まで進めた。</p>
+<p class="xcap" style="margin-top:auto">コード：github.com/sururu-k/zenjyocon-2026（kakehashi/）　外部の監査は受けていない。例はすべて架空、または公開データ。</p></section>
 </div>
 <div id="pv">
 <div class="pbox cur" id="pcur"></div>
@@ -510,7 +609,7 @@ const stage=document.getElementById('stage');
 const S=[...stage.querySelectorAll(':scope>section')];
 S.forEach((sec,j)=>{ const f=document.createElement('div'); f.className='zfoot'; f.innerHTML='<span>全国情報教育コンテスト ・ SWITCHA-KAKEHASHI</span><i></i><b>'+String(j+1).padStart(2,'0')+'</b>'; sec.appendChild(f); });
 
-const N=["SWITCHA-Kakehashi です。愛知県大会で発表した Sumi の続きです。Sumi では、中身を見せずに確かめられることを示しました。今回は、その確かめる道具を、誰がどこまで確かめたのかを扱います。", "Sumi の発表でも、ACP の Week 6 でも、出発点は同じでした。Nick Szabo の「神のプロトコル」です。信頼できる第三者 T がいれば、話は簡単です。全部を T に見せて、T が「ちゃんと読んだ」と言えば信じる。でも T には全部が集まります。Sumi では、この T を、中身を見せずに確かめる数学に置き換えました。今回の問いはその先です。置き換えた数学そのものも、新しい T になりえます。何を、どこまで確かめたのか。置き換えるかどうかを、誰が決めるのか。", "この作品の土台にある考え方です。一行でいうと、誰が言うかより、何が確かめられたか。肩書や「安全です」という札は、中身を見ないための近道で、盲信すると本質を見失います。ただ、権威を全部捨てるのではありません。確かめられる根拠のある権威を残し、信頼と検証を行き来できるようにしたい。そして、信頼の置き場所を切り替えるかどうかは、人間が議論して決めます。機械と AI は支援です。最後に、この問いは自分の道具にも向けます。Lean で証明した、ゼロ知識証明で確かめた、というのも、新しいラベルになりえます。実際に、何を・何が・なぜ保証しているかを詰めていったら、何も分からなくなりました。証明が保証するのは、選んだモデルの中だけだったからです。だからこの作品は、確かめた境界を、そのまま見せます。"];
+const N=["SWITCHA-Kakehashi です。愛知県大会で発表した Sumi の続きです。Sumi では、中身を見せずに確かめられることを示しました。今回は、その確かめる道具を、誰がどこまで確かめたのかを扱います。", "Sumi の発表でも、ACP の Week 6 でも、出発点は同じでした。Nick Szabo の「神のプロトコル」です。信頼できる第三者 T がいれば、話は簡単です。全部を T に見せて、T が「ちゃんと読んだ」と言えば信じる。でも T には全部が集まります。Sumi では、この T を、中身を見せずに確かめる数学に置き換えました。今回の問いはその先です。置き換えた数学そのものも、新しい T になりえます。何を、どこまで確かめたのか。置き換えるかどうかを、誰が決めるのか。", "この作品の土台にある考え方です。一行でいうと、誰が言うかより、何が確かめられたか。肩書や「安全です」という札は、中身を見ないための近道で、盲信すると本質を見失います。ただ、権威を全部捨てるのではありません。確かめられる根拠のある権威を残し、信頼と検証を行き来できるようにしたい。そして、信頼の置き場所を切り替えるかどうかは、人間が議論して決めます。機械と AI は支援です。最後に、この問いは自分の道具にも向けます。Lean で証明した、ゼロ知識証明で確かめた、というのも、新しいラベルになりえます。実際に、何を・何が・なぜ保証しているかを詰めていったら、何も分からなくなりました。証明が保証するのは、選んだモデルの中だけだったからです。だからこの作品は、確かめた境界を、そのまま見せます。", "Sumi から何が変わったかです。Sumi は、暗号を使えば中身を見せずに確かめられる、という合否を示しました。今回は、その確かめる道具を誰が確かめるのかを問いにしました。機械の答えは合否ではなく三値で、答えごとに頼っている前提を一覧にします。前提は台帳に残し、誰が受け入れたかを署名で示します。Sumi の 5 つの場面は、一つの検証器とスイッチ盤にまとめ、実際の地図や実際の検証結果で動かしました。", "取り組む課題です。AI や人が判断するとき、その前に見るべき資料を本当に見たのかを、中身を見せずに確かめる方法がありません。たとえば学校の道案内で、図書館への道を案内する前に、今月の工事情報とバリアフリー情報を見たか。いまは確認しましたと言うだけか、全部見せるかの二択です。", "しくみは四つの手順です。資料の発行元が、資料の節を Merkle 木にまとめて根を公開します。次に、どの判断の前にどの節を読むかをポリシーとして公開します。作業する側は、読んだ節と、それが公式の資料に含まれるという証明をログに残します。最後に検証器が、判断ごとに、求められた節を先に読んだかを確かめます。", "答えは合否ではなく三つです。満たすは、求められた節を判断の前に読んだこと。未参照は、読んでいないか、判断の後に読んだこと。棄権は、機械には決められないことです。所属の証明が通らない、古い版を読んだ、規則がない、といった場合です。棄権は失敗ではありません。機械が決められない所を、人間に返すための答えです。", "作品の形の一つ目、まるみえです。ログを選ぶと、答えと、ログの時間の順と、その答えが頼っている前提と、誰がそれを受け入れたかが並びます。左は読んでから案内したので満たす。右は工事前の古い版を読んだので棄権です。画面はすべて実際の検証器の出力から作りました。", "作品の形の二つ目、スイッチ盤です。Sumi の 5 つの場面ごとに、信頼をどこに置くかを切り替えます。権威に任せる、機械が確かめる、人が引き受ける。機械が確かめるに切り替えると、実際の検証結果が出ます。人が引き受けるに切り替えると、誰がどの前提を受け入れたかが出ます。切り替えるかどうかは、人が決めます。", "機械が閉じた所と、閉じなかった所を分けます。資料の所属と参照の順序は機械で確かめました。ルールが正しいか、読んだ内容をどう使ったか、ログが全部そろっているか、検証器そのものが正しいかは、閉じませんでした。閉じない前提は隠さず台帳に残し、誰が受け入れたかを、委員 3 人中 2 人の閾値署名で示します。", "証明技術は、何を隠し、何を誰に確かめさせるかで選びました。Groth16 は小さく速いけれど、表が変わると作り直しです。zkVM は Rust の検証器をそのまま動かせますが遅い。leanVM は速いけれどゼロ知識ではありませんでした。Lean は、芯の定理、健全性と完全性を確かめる所だけに使いました。Lean による形式検証は、Lean4まるみえの開発など、これまでの研究活動で続けてきたものです。", "Lean で検査したのは芯の定理だけです。満たすと言ったら本当に先に読んでいる、という健全性と、読んでいれば満たすと言う、という完全性です。頼る公理は標準の 3 つでした。Lean4まるみえで、定理がどの公理に頼っているかを見える形にしました。ただし Rust の実装そのものや、ハッシュの安全性は、Lean の外の前提として残ります。", "先行研究のどの思考モデルを借りて、低いレイヤに落としたかです。Szabo の神のプロトコルからは、前提の一覧と受け入れの台帳を作りました。棄権するモニタの論文からは三値を、Zero-Trust Formal Methods からは検査器そのものを疑う台帳を作りました。Nyx の Verity と、証明を実装に落とし込む５つの方法からは、Rust で動かし、証明できた芯を Lean に移す構成を借りました。", "将来の構想です。見た目では、スイッチ盤、まるみえ、台帳の三つの画面を一続きにします。実機では、AI との境界で実際に記録し、学校が公開しているバリアフリー情報で試します。証明は、多人数のセレモニーや、root をブロックチェーンに記録する形で本番に近づけます。そして問いとして、確かめる道具を受け入れるとはどういうことかを考え続けます。", "まとめです。確かめた所と、確かめきれない所を、分けて見せる。機械は境界を示し、決めるのは人間です。Sumi の見せずに確かめるを、どこまで確かめたかまで進めました。ありがとうございました。"];
 let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
 let ch=null; try{ch=new BroadcastChannel('sumi-slides');}catch(e){}
 function send(m){ if(ch) ch.postMessage(m); try{localStorage.setItem('sumi-slides',JSON.stringify({...m,t:Date.now()}));}catch(e){} }
